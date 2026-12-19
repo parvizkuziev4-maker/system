@@ -70,8 +70,29 @@ $('#btnMusic').onclick = () => {
 /* первый жест — разблокировать звук */
 document.addEventListener('pointerdown', () => { AU.init(); if (S?.settings.music && !MUSIC.mode && started) musicFor(cur === 'quests' ? 'battle' : 'calm'); }, { once: true });
 
+/* ---------- iOS: на весь экран в режиме «с главного экрана» ----------
+   В веб-приложении с главного экрана iOS считает высоту окна меньше экрана,
+   и всё, что прижато к низу, не доходит до края. Задаём высоту в пикселях. */
+function isStandalone() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }
+function fitScreen() {
+  if (!isStandalone()) return; // обычный Safari — ничего не меняем
+  const portrait = innerHeight >= innerWidth;
+  const scr = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  const H = Math.max(scr, innerHeight);
+  APP_H = H;
+  const root = document.documentElement, app = $('#app');
+  root.classList.add('standalone');
+  root.style.setProperty('--appH', H + 'px');
+  root.style.height = document.body.style.height = app.style.height = H + 'px';
+  app.style.top = '0'; app.style.bottom = 'auto';
+  BG.resize(); FX.resize();
+}
+addEventListener('resize', fitScreen);
+addEventListener('orientationchange', () => { fitScreen(); setTimeout(fitScreen, 350); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) fitScreen(); });
+
 /* запуск */
-load(); BG.init(); FX.init();
+load(); BG.init(); FX.init(); fitScreen();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (S.awakened) startApp(false); else awakening();
 updMusicBtn();

@@ -38,16 +38,18 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-family:var(
 
 /* ---------- app shell ---------- */
 #app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column}
-#topbar{padding:calc(var(--safeT) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;
-  border-bottom:1px solid rgba(79,195,255,.18);background:linear-gradient(180deg,rgba(3,8,20,.9),rgba(3,8,20,.4))}
+#topbar{position:relative;z-index:6;padding:calc(var(--safeT) + 28px) 14px 10px;display:flex;align-items:center;gap:10px;
+  background:#03060f;border-bottom:1px solid rgba(79,195,255,.7);box-shadow:0 1px 0 rgba(79,195,255,.35),0 2px 12px rgba(79,195,255,.45)}
 #topbar .logo{font-weight:800;letter-spacing:.35em;font-size:14px;color:var(--blue)}
 #topbar .sp{flex:1}
 .chip{font-size:11px;letter-spacing:.08em;padding:4px 8px;border:1px solid rgba(79,195,255,.4);border-radius:3px;color:var(--dim);background:rgba(10,30,60,.4)}
 .chip b{color:var(--text)}
+#chipLv{color:#fff;font-weight:700;font-size:12px;border:1px solid var(--blue);background:rgba(20,60,110,.55);box-shadow:0 0 8px var(--blueGlow),0 0 8px var(--blueGlow) inset;text-shadow:0 0 6px var(--blueGlow)}
+#chipLv b{color:#fff;font-size:13px}
 .iconbtn{background:none;border:1px solid rgba(79,195,255,.35);color:var(--blue);width:34px;height:34px;border-radius:4px;font-size:15px}
 #screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px calc(96px + var(--safeB));-webkit-overflow-scrolling:touch}
 #screen::-webkit-scrollbar{display:none}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;padding:6px 6px calc(6px + var(--safeB));
+#nav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;padding:6px 6px calc(6px + var(--safeB));
   background:linear-gradient(0deg,rgba(2,6,16,.97),rgba(2,6,16,.85));border-top:1px solid rgba(79,195,255,.25);backdrop-filter:blur(8px)}
 #nav button{flex:1;background:none;border:0;color:var(--muted);font-family:var(--font);font-size:10px;letter-spacing:.06em;
   padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:6px;min-height:52px}
@@ -178,6 +180,8 @@ label.lb{display:block;font-size:11px;letter-spacing:.12em;color:var(--dim);marg
 #flash{position:fixed;inset:0;z-index:79;pointer-events:none;background:#fff;opacity:0}
 #flash.go{animation:flash .9s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
+/* iOS: приложение с главного экрана — высота задаётся в пикселях через fitScreen() */
+html.standalone #particles,html.standalone #overlay,html.standalone #fx,html.standalone #flash,html.standalone #bigtext,html.standalone .fs{top:0;bottom:auto;height:var(--appH)}
 .shake{animation:shake .5s}
 @keyframes shake{0%,100%{transform:none}10%{transform:translate(-8px,4px)}20%{transform:translate(7px,-5px)}30%{transform:translate(-6px,-3px)}40%{transform:translate(6px,5px)}50%{transform:translate(-4px,2px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}
 #bigtext{position:fixed;inset:0;z-index:81;display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;text-align:center}

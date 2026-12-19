@@ -2,6 +2,9 @@
 /* =====================================================================
    FX: частицы фона, вспышки, окна Системы, печать текста
    ===================================================================== */
+/* Высота экрана: в режиме «с главного экрана» на iOS — из fitScreen(), иначе innerHeight */
+let APP_H = 0;
+const viewH = () => APP_H || innerHeight;
 const BG = {
   c: null, x: null, ps: [], tint: [79, 195, 255],
   init() {
@@ -9,7 +12,7 @@ const BG = {
     for (let i = 0; i < 46; i++) this.ps.push(this.mk(true));
     const loop = () => { this.draw(); requestAnimationFrame(loop); }; loop();
   },
-  resize() { const d = Math.min(devicePixelRatio || 1, 2); this.c.width = innerWidth * d; this.c.height = innerHeight * d; this.d = d; },
+  resize() { const d = Math.min(devicePixelRatio || 1, 2); this.c.width = innerWidth * d; this.c.height = viewH() * d; this.d = d; },
   mk(any) { return { x: Math.random() * this.c.width, y: any ? Math.random() * this.c.height : this.c.height + 10, r: (Math.random() * 1.6 + .4) * this.d, v: (Math.random() * .25 + .06) * this.d, a: Math.random() * .6 + .15, w: Math.random() * 6.28 }; },
   draw() {
     const { x, c } = this; x.clearRect(0, 0, c.width, c.height);
@@ -25,8 +28,9 @@ const BG = {
 
 const FX = {
   c: null, x: null, ps: [], running: false,
-  init() { this.c = $('#fx'); this.x = this.c.getContext('2d'); const rs = () => { this.c.width = innerWidth; this.c.height = innerHeight; }; rs(); addEventListener('resize', rs); },
-  burst(color = '#ffcf4a', n = 120, cx = innerWidth / 2, cy = innerHeight / 2) {
+  init() { this.c = $('#fx'); this.x = this.c.getContext('2d'); this.resize(); addEventListener('resize', () => this.resize()); },
+  resize() { this.c.width = innerWidth; this.c.height = viewH(); },
+  burst(color = '#ffcf4a', n = 120, cx = innerWidth / 2, cy = viewH() / 2) {
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = Math.random() * 9 + 2; this.ps.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, l: 1, r: Math.random() * 3 + 1, c: color }); }
     this.run();
   },

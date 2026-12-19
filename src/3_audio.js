@@ -140,5 +140,5 @@ function musicFor(ctx) { // ctx: 'battle' | 'calm' | null
   if (m === 'battle' || m === 'calm') return MUSIC.start(m);
   MUSIC.start(ctx || 'calm');
 }
-function updMusicBtn() { const b = $('#btnMusic'); if (b) { b.style.opacity = MUSIC.mode ? 1 : .45; b.textContent = MUSIC.mode === 'battle' ? '⚔' : '♪'; } }
+function updMusicBtn() { const b = $('#btnMusic'); if (b) { b.style.opacity = MUSIC.mode ? 1 : .7; b.textContent = MUSIC.mode === 'battle' ? '⚔' : '♪'; } }
 </script>
