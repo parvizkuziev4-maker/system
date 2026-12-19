@@ -822,7 +822,7 @@ SCREENS.quests = () => {
     ${d.tasks.map(t => `<div class="qitem ${t.count >= t.target ? 'done' : ''}">
       <div class="nm">${esc(t.name)}<small>${STATS[t.stat]?.n || ''}</small></div>
       <button class="step" data-act="task:${t.id}:-${t.step}">−</button>
-      <div class="cnt">[${fmtN(t.count)}/${fmtN(t.target)}]</div>
+      <div class="cnt">[${fmtN(t.count)}/${fmtN(t.target)}${t.unit ? ' ' + esc(t.unit) : ''}]</div>
       <button class="step" data-act="task:${t.id}:${t.step}">+</button></div>`).join('') || '<p class="list-empty">Нет заданий. Добавьте их в Настройках.</p>'}
     <div class="kv mt"><span>ПРОГРЕСС</span><b>${Math.round(dailyProgress() * 100)}%</b></div>${bar('xp', dailyProgress(), 1)}
     <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание, за весь квест +${questBonus()} опыта и +3 очка.</p>
