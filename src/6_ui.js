@@ -6,7 +6,7 @@ let cur = 'status', sub = {};
 const NAV = [['status', '◈', 'Статус'], ['quests', '‼', 'Квест'], ['progress', '▤', 'Прогресс'], ['settings', '⚙', 'Настройки']];
 const SCREENS = {}, AFTER = {};
 function go(s) {
-  cur = s; AU.click(); render(true); $('#screen').scrollTop = 0;
+  cur = s; AU.click(); render(true); scrollTo(0, 0);
   if (S.settings.music && S.settings.musicMode === 'auto') musicFor(s === 'quests' ? 'battle' : 'calm');
 }
 function refreshTop() { $('#chipLv b').textContent = S.level; }

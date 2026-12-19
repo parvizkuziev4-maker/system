@@ -70,45 +70,15 @@ $('#btnMusic').onclick = () => {
 /* первый жест — разблокировать звук */
 document.addEventListener('pointerdown', () => { AU.init(); if (S?.settings.music && !MUSIC.mode && started) musicFor(cur === 'quests' ? 'battle' : 'calm'); }, { once: true });
 
-/* ---------- iOS: на весь экран в режиме «с главного экрана» ----------
-   В веб-приложении с главного экрана iOS считает высоту окна меньше экрана,
-   и всё, что прижато к низу, не доходит до края. Задаём высоту в пикселях. */
-function isStandalone() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }
-/* Самая большая высота, которую сообщает iOS: окно, вьюпорт, 100lvh и сам экран */
-function measureH() {
-  const portrait = innerHeight >= innerWidth;
-  const scr = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
-  document.body.appendChild(probe); const lvh = probe.getBoundingClientRect().height; probe.remove();
-  return { scr, lvh: Math.round(lvh), inner: innerHeight, client: document.documentElement.clientHeight, vv: Math.round(window.visualViewport?.height || 0) };
-}
-function fitScreen() {
-  if (!isStandalone()) return; // обычный Safari — ничего не меняем
-  const m = measureH();
-  const H = Math.max(m.scr, m.lvh, m.inner, m.client, m.vv);
-  APP_H = H;
-  const root = document.documentElement, app = $('#app');
-  root.classList.add('standalone');
-  root.style.setProperty('--appH', H + 'px');
-  // html/body по высоте окна и без обрезки: иначе iOS срезает всё ниже своего (заниженного) окна
-  root.style.height = document.body.style.height = '100%';
-  app.style.height = H + 'px'; app.style.top = '0'; app.style.bottom = 'auto';
-  BG.resize(); FX.resize();
-}
 /* Строка-диагностика для Настроек: что видит iOS */
+function isStandalone() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }
 function screenInfo() {
-  const m = measureH(), nb = Math.round($('#nav')?.getBoundingClientRect().bottom || 0);
-  return `Экран: ${screen.width}×${screen.height} · окно ${m.inner} · клиент ${m.client} · vv ${m.vv} · lvh ${m.lvh} · H ${APP_H || '—'} · меню до ${nb} · ${isStandalone() ? 'с главного экрана' : 'браузер'}`;
+  const nb = Math.round($('#nav')?.getBoundingClientRect().bottom || 0);
+  return `Экран: ${screen.width}×${screen.height} · окно ${innerHeight} · меню до ${nb} · ${isStandalone() ? 'с главного экрана' : 'браузер'}`;
 }
-addEventListener('resize', fitScreen);
-window.visualViewport?.addEventListener('resize', fitScreen);
-addEventListener('pageshow', fitScreen);
-addEventListener('orientationchange', () => { fitScreen(); setTimeout(fitScreen, 350); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) fitScreen(); });
 
 /* запуск */
-load(); BG.init(); FX.init(); fitScreen(); setTimeout(fitScreen, 500);
+load(); BG.init(); FX.init();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (S.awakened) startApp(false); else awakening();
 updMusicBtn();

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,9 +27,12 @@
   --safeB:env(safe-area-inset-bottom,0px); --safeT:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden;
-  -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(ellipse at 50% -10%,#0b2346 0%,var(--bg2) 40%,var(--bg) 100%)}
+/* Обычная прокрутка страницы, как в «Мой день» и CSCA: на iOS с главного экрана
+   только так нижнее меню (position:fixed; bottom:0) доходит до самого низа экрана */
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:var(--text);font-family:var(--font);overflow-x:hidden;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;
+  background:var(--bg) radial-gradient(ellipse at 50% -10%,#0b2346 0%,var(--bg2) 40%,var(--bg) 100%) no-repeat;background-size:100% 100vh}
 input,textarea,select{-webkit-user-select:text;user-select:text;font-family:var(--font)}
 #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
 .glow{text-shadow:0 0 6px var(--accGlow),0 0 16px var(--accGlow)}
@@ -37,8 +40,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-family:var(
 .mono{font-family:var(--mono)}
 
 /* ---------- app shell ---------- */
-#app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column}
-#topbar{position:relative;z-index:6;padding:calc(var(--safeT) + 28px) 14px 10px;display:flex;align-items:center;gap:10px;
+#app{position:relative;z-index:1}
+#topbar{position:sticky;top:0;z-index:6;padding:calc(var(--safeT) + 28px) 14px 10px;display:flex;align-items:center;gap:10px;
   background:#03060f;border-bottom:1px solid rgba(79,195,255,.7);box-shadow:0 1px 0 rgba(79,195,255,.35),0 2px 12px rgba(79,195,255,.45)}
 #topbar .logo{font-weight:800;letter-spacing:.35em;font-size:14px;color:var(--blue)}
 #topbar .sp{flex:1}
@@ -47,9 +50,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-family:var(
 #chipLv{color:#fff;font-weight:700;font-size:12px;border:1px solid var(--blue);background:rgba(20,60,110,.55);box-shadow:0 0 8px var(--blueGlow),0 0 8px var(--blueGlow) inset;text-shadow:0 0 6px var(--blueGlow)}
 #chipLv b{color:#fff;font-size:13px}
 .iconbtn{background:none;border:1px solid rgba(79,195,255,.35);color:var(--blue);width:34px;height:34px;border-radius:4px;font-size:15px}
-#screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px calc(96px + var(--safeB));-webkit-overflow-scrolling:touch}
-#screen::-webkit-scrollbar{display:none}
-#nav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;padding:6px 6px calc(6px + var(--safeB));
+#screen{padding:14px 14px calc(96px + var(--safeB))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;padding:6px 6px calc(6px + var(--safeB));
   background:linear-gradient(0deg,rgba(2,6,16,.97),rgba(2,6,16,.85));border-top:1px solid rgba(79,195,255,.25);backdrop-filter:blur(8px)}
 #nav button{flex:1;background:none;border:0;color:var(--muted);font-family:var(--font);font-size:10px;letter-spacing:.06em;
   padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:6px;min-height:52px}
@@ -183,9 +185,6 @@ label.lb{display:block;font-size:11px;letter-spacing:.12em;color:var(--dim);marg
 #flash{position:fixed;inset:0;z-index:79;pointer-events:none;background:#fff;opacity:0}
 #flash.go{animation:flash .9s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-/* iOS: приложение с главного экрана — высота задаётся в пикселях через fitScreen() */
-html.standalone,html.standalone body{overflow:visible;overscroll-behavior:none}
-html.standalone #particles,html.standalone #overlay,html.standalone #fx,html.standalone #flash,html.standalone #bigtext,html.standalone .fs{top:0;bottom:auto;height:var(--appH)}
 .shake{animation:shake .5s}
 @keyframes shake{0%,100%{transform:none}10%{transform:translate(-8px,4px)}20%{transform:translate(7px,-5px)}30%{transform:translate(-6px,-3px)}40%{transform:translate(6px,5px)}50%{transform:translate(-4px,2px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}
 #bigtext{position:fixed;inset:0;z-index:81;display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;text-align:center}
@@ -522,9 +521,7 @@ function updMusicBtn() { const b = $('#btnMusic'); if (b) { b.style.opacity = MU
 /* =====================================================================
    FX: частицы фона, вспышки, окна Системы, печать текста
    ===================================================================== */
-/* Высота экрана: в режиме «с главного экрана» на iOS — из fitScreen(), иначе innerHeight */
-let APP_H = 0;
-const viewH = () => APP_H || innerHeight;
+const viewH = () => innerHeight;
 const BG = {
   c: null, x: null, ps: [], tint: [79, 195, 255],
   init() {
@@ -813,7 +810,7 @@ let cur = 'status', sub = {};
 const NAV = [['status', '◈', 'Статус'], ['quests', '‼', 'Квест'], ['progress', '▤', 'Прогресс'], ['settings', '⚙', 'Настройки']];
 const SCREENS = {}, AFTER = {};
 function go(s) {
-  cur = s; AU.click(); render(true); $('#screen').scrollTop = 0;
+  cur = s; AU.click(); render(true); scrollTo(0, 0);
   if (S.settings.music && S.settings.musicMode === 'auto') musicFor(s === 'quests' ? 'battle' : 'calm');
 }
 function refreshTop() { $('#chipLv b').textContent = S.level; }
@@ -1112,45 +1109,15 @@ $('#btnMusic').onclick = () => {
 /* первый жест — разблокировать звук */
 document.addEventListener('pointerdown', () => { AU.init(); if (S?.settings.music && !MUSIC.mode && started) musicFor(cur === 'quests' ? 'battle' : 'calm'); }, { once: true });
 
-/* ---------- iOS: на весь экран в режиме «с главного экрана» ----------
-   В веб-приложении с главного экрана iOS считает высоту окна меньше экрана,
-   и всё, что прижато к низу, не доходит до края. Задаём высоту в пикселях. */
-function isStandalone() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }
-/* Самая большая высота, которую сообщает iOS: окно, вьюпорт, 100lvh и сам экран */
-function measureH() {
-  const portrait = innerHeight >= innerWidth;
-  const scr = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
-  document.body.appendChild(probe); const lvh = probe.getBoundingClientRect().height; probe.remove();
-  return { scr, lvh: Math.round(lvh), inner: innerHeight, client: document.documentElement.clientHeight, vv: Math.round(window.visualViewport?.height || 0) };
-}
-function fitScreen() {
-  if (!isStandalone()) return; // обычный Safari — ничего не меняем
-  const m = measureH();
-  const H = Math.max(m.scr, m.lvh, m.inner, m.client, m.vv);
-  APP_H = H;
-  const root = document.documentElement, app = $('#app');
-  root.classList.add('standalone');
-  root.style.setProperty('--appH', H + 'px');
-  // html/body по высоте окна и без обрезки: иначе iOS срезает всё ниже своего (заниженного) окна
-  root.style.height = document.body.style.height = '100%';
-  app.style.height = H + 'px'; app.style.top = '0'; app.style.bottom = 'auto';
-  BG.resize(); FX.resize();
-}
 /* Строка-диагностика для Настроек: что видит iOS */
+function isStandalone() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }
 function screenInfo() {
-  const m = measureH(), nb = Math.round($('#nav')?.getBoundingClientRect().bottom || 0);
-  return `Экран: ${screen.width}×${screen.height} · окно ${m.inner} · клиент ${m.client} · vv ${m.vv} · lvh ${m.lvh} · H ${APP_H || '—'} · меню до ${nb} · ${isStandalone() ? 'с главного экрана' : 'браузер'}`;
+  const nb = Math.round($('#nav')?.getBoundingClientRect().bottom || 0);
+  return `Экран: ${screen.width}×${screen.height} · окно ${innerHeight} · меню до ${nb} · ${isStandalone() ? 'с главного экрана' : 'браузер'}`;
 }
-addEventListener('resize', fitScreen);
-window.visualViewport?.addEventListener('resize', fitScreen);
-addEventListener('pageshow', fitScreen);
-addEventListener('orientationchange', () => { fitScreen(); setTimeout(fitScreen, 350); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) fitScreen(); });
 
 /* запуск */
-load(); BG.init(); FX.init(); fitScreen(); setTimeout(fitScreen, 500);
+load(); BG.init(); FX.init();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (S.awakened) startApp(false); else awakening();
 updMusicBtn();
