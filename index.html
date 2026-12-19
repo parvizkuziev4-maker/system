@@ -33,6 +33,7 @@ html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;color:var(--text);font-family:var(--font);overflow-x:hidden;touch-action:manipulation;
   -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;
   background:var(--bg) radial-gradient(ellipse at 50% -10%,#0b2346 0%,var(--bg2) 40%,var(--bg) 100%) no-repeat;background-size:100% 100vh}
+button,a,[data-act]{touch-action:manipulation}
 input,textarea,select{-webkit-user-select:text;user-select:text;font-family:var(--font)}
 #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
 .glow{text-shadow:0 0 6px var(--accGlow),0 0 16px var(--accGlow)}
@@ -601,10 +602,12 @@ async function nextWin() {
   vibe(30);
   const bw = w.querySelector('.wbtns');
   const btns = o.buttons || [{ t: 'OK' }];
-  const close = (val) => { o.res(val); w.style.transition = 'transform .25s, opacity .25s'; w.style.transform = 'scaleY(.01)'; w.style.opacity = '0'; setTimeout(nextWin, 230); };
+  // окно закрывается только один раз: повторное нажатие (двойной тап) игнорируется
+  let closed = false;
+  const close = (val) => { if (closed) return; closed = true; o.res(val); w.style.transition = 'transform .25s, opacity .25s'; w.style.transform = 'scaleY(.01)'; w.style.opacity = '0'; setTimeout(nextWin, 230); };
   btns.forEach(b => {
     const e = document.createElement('button'); e.className = 'btn ' + (b.cls || o.color || '') + (btns.length === 1 ? ' full' : ''); e.style.flex = '1'; e.textContent = b.t;
-    e.onclick = async () => { AU.click(); if (b.fn) { const r = await b.fn(w); if (r === false) return; } if (!b.keep) close(b.v ?? b.t); };
+    e.onclick = async () => { if (closed || e.dataset.busy) return; e.dataset.busy = 1; AU.click(); if (b.fn) { const r = await b.fn(w); if (r === false) { delete e.dataset.busy; return; } } if (!b.keep) close(b.v ?? b.t); else delete e.dataset.busy; };
     bw.appendChild(e);
   });
   bw.style.visibility = 'hidden';
@@ -716,8 +719,12 @@ function completeDaily() {
 
 /* ---------- характеристики ---------- */
 const tasksOf = k => S.tasks.filter(t => t.stat === k && !isNamaz(t));
+let askBusy = false; // пока открыт вопрос «Да/Нет», повторные нажатия игнорируются
 async function addStat(k) {
-  if (S.points <= 0 || !STATS[k]) return;
+  if (askBusy || S.points <= 0 || !STATS[k]) return;
+  askBusy = true; try { await addStatAsk(k); } finally { askBusy = false; }
+}
+async function addStatAsk(k) {
   const n = inv(k), ts = tasksOf(k);
   const lines = ts.map(t => {
     const a = normFor(t, n), b = normFor(t, n + 1);
@@ -730,6 +737,10 @@ async function addStat(k) {
   AU.click(); vibe(10); save(); render();
 }
 async function resetPoints() {
+  if (askBusy) return;
+  askBusy = true; try { await resetPointsAsk(); } finally { askBusy = false; }
+}
+async function resetPointsAsk() {
   const total = Object.keys(STATS).reduce((a, k) => a + inv(k), 0);
   if (resetLeft()) return toast(`Сброс будет доступен через ${resetLeft()} дн.`);
   if (!total) return toast('Вложенных очков нет');

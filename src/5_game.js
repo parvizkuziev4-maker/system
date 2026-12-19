@@ -88,8 +88,12 @@ function completeDaily() {
 
 /* ---------- характеристики ---------- */
 const tasksOf = k => S.tasks.filter(t => t.stat === k && !isNamaz(t));
+let askBusy = false; // пока открыт вопрос «Да/Нет», повторные нажатия игнорируются
 async function addStat(k) {
-  if (S.points <= 0 || !STATS[k]) return;
+  if (askBusy || S.points <= 0 || !STATS[k]) return;
+  askBusy = true; try { await addStatAsk(k); } finally { askBusy = false; }
+}
+async function addStatAsk(k) {
   const n = inv(k), ts = tasksOf(k);
   const lines = ts.map(t => {
     const a = normFor(t, n), b = normFor(t, n + 1);
@@ -102,6 +106,10 @@ async function addStat(k) {
   AU.click(); vibe(10); save(); render();
 }
 async function resetPoints() {
+  if (askBusy) return;
+  askBusy = true; try { await resetPointsAsk(); } finally { askBusy = false; }
+}
+async function resetPointsAsk() {
   const total = Object.keys(STATS).reduce((a, k) => a + inv(k), 0);
   if (resetLeft()) return toast(`Сброс будет доступен через ${resetLeft()} дн.`);
   if (!total) return toast('Вложенных очков нет');

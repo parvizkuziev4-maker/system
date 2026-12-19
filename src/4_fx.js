@@ -82,10 +82,12 @@ async function nextWin() {
   vibe(30);
   const bw = w.querySelector('.wbtns');
   const btns = o.buttons || [{ t: 'OK' }];
-  const close = (val) => { o.res(val); w.style.transition = 'transform .25s, opacity .25s'; w.style.transform = 'scaleY(.01)'; w.style.opacity = '0'; setTimeout(nextWin, 230); };
+  // окно закрывается только один раз: повторное нажатие (двойной тап) игнорируется
+  let closed = false;
+  const close = (val) => { if (closed) return; closed = true; o.res(val); w.style.transition = 'transform .25s, opacity .25s'; w.style.transform = 'scaleY(.01)'; w.style.opacity = '0'; setTimeout(nextWin, 230); };
   btns.forEach(b => {
     const e = document.createElement('button'); e.className = 'btn ' + (b.cls || o.color || '') + (btns.length === 1 ? ' full' : ''); e.style.flex = '1'; e.textContent = b.t;
-    e.onclick = async () => { AU.click(); if (b.fn) { const r = await b.fn(w); if (r === false) return; } if (!b.keep) close(b.v ?? b.t); };
+    e.onclick = async () => { if (closed || e.dataset.busy) return; e.dataset.busy = 1; AU.click(); if (b.fn) { const r = await b.fn(w); if (r === false) { delete e.dataset.busy; return; } } if (!b.keep) close(b.v ?? b.t); else delete e.dataset.busy; };
     bw.appendChild(e);
   });
   bw.style.visibility = 'hidden';
