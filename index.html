@@ -54,7 +54,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;font-family:var(
 #nav button .ic{font-size:20px;line-height:1;filter:grayscale(1) brightness(1.4);opacity:.7}
 #nav button.on{color:var(--blue);text-shadow:0 0 8px var(--blueGlow);background:rgba(79,195,255,.07)}
 #nav button.on .ic{filter:none;opacity:1}
-#nav .badge{position:absolute;margin:-2px 0 0 22px;background:var(--red);color:#fff;border-radius:8px;font-size:9px;padding:1px 5px}
 
 /* ---------- SYSTEM window ---------- */
 .win{position:relative;margin:0 0 14px;padding:16px 14px 14px;background:var(--win);
@@ -188,39 +187,23 @@ label.lb{display:block;font-size:11px;letter-spacing:.12em;color:var(--dim);marg
 @keyframes bigIn{0%{transform:scale(2.6);opacity:0;filter:blur(10px)}18%{transform:scale(1);opacity:1;filter:none}80%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
 .lvlup{color:#fff4c4;text-shadow:0 0 10px var(--gold),0 0 30px var(--gold),0 0 60px #ff9d00}
 
-/* awakening / penalty / arise full screens */
+/* awakening / penalty full screens */
 .fs{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 #awaken{background:#000}
 #penalty{background:radial-gradient(circle at 50% 40%,rgba(110,0,15,.96),rgba(15,0,3,.99));animation:redPulse 1.6s infinite}
 @keyframes redPulse{0%,100%{box-shadow:inset 0 0 120px rgba(255,0,30,.6)}50%{box-shadow:inset 0 0 40px rgba(255,0,30,.2)}}
-#arise{background:#000;z-index:70}
-.eyes{display:flex;gap:70px;margin-bottom:30px;opacity:0;animation:eyesIn 1.2s 1.2s forwards}
-.eyes i{width:60px;height:14px;border-radius:50%;background:#d9b3ff;box-shadow:0 0 18px #b36bff,0 0 40px #b36bff,0 0 80px #8a2be2;transform:skewY(-8deg)}
-.eyes i:last-child{transform:skewY(8deg)}
-@keyframes eyesIn{0%{opacity:0;transform:scaleY(.1)}60%{opacity:1;transform:scaleY(1.3)}100%{opacity:1;transform:none}}
-.ariseTxt{font-size:72px;font-weight:900;letter-spacing:.18em;color:#efe0ff;text-shadow:0 0 14px #b36bff,0 0 40px #8a2be2,0 0 80px #6a0dad;opacity:0;animation:ariseIn 1.4s 2.2s forwards}
-@keyframes ariseIn{0%{opacity:0;transform:scale(3);filter:blur(12px)}100%{opacity:1;transform:none;filter:none}}
 .cursor::after{content:"▌";animation:blink 1s steps(2) infinite;color:var(--acc)}
 @keyframes blink{50%{opacity:0}}
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;top:calc(var(--safeT) + 60px);transform:translateX(-50%);z-index:90;padding:10px 16px;background:rgba(5,20,45,.92);border:1px solid var(--blue);color:var(--text);font-size:13px;letter-spacing:.06em;box-shadow:0 0 14px var(--blueGlow);animation:toast 2.6s forwards;max-width:90vw;text-align:center}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-.banner{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:12px;border:1px solid var(--red);background:rgba(80,0,10,.5);color:#ffd0d5;font-size:13px;box-shadow:0 0 12px var(--redGlow)}
-.banner.purple{border-color:var(--purple);background:rgba(50,10,90,.5);color:#ecdcff;box-shadow:0 0 12px var(--purpleGlow)}
-.banner.gold{border-color:var(--gold);background:rgba(70,50,0,.5);color:#fff1c4;box-shadow:0 0 12px var(--goldGlow)}
-.banner .grow{flex:1}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--mono);border:1px solid rgba(79,195,255,.15);color:var(--muted)}
 .cal .ok{background:rgba(79,195,255,.25);color:#fff;border-color:var(--blue);box-shadow:0 0 6px var(--blueGlow)}
 .cal .fail{background:rgba(255,59,78,.2);color:#ffb3bb;border-color:rgba(255,59,78,.6)}
 .cal .today{outline:1px solid var(--gold)}
 .cal .h{border:0;color:var(--dim);aspect-ratio:auto;padding:2px}
-.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.more-grid button{min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,15,35,.6);border:1px solid rgba(79,195,255,.35);color:var(--text);font-family:var(--font);font-size:12px;letter-spacing:.06em}
-.more-grid button span{font-size:26px}
 canvas.chart{width:100%;height:160px;display:block}
-.shadowCard{padding:12px;border:1px solid rgba(179,107,255,.5);background:rgba(25,5,45,.5);margin-bottom:10px;box-shadow:0 0 12px rgba(179,107,255,.2) inset}
-.shadowCard .eyesm{display:inline-block;width:14px;height:4px;border-radius:50%;background:#d9b3ff;box-shadow:0 0 6px #b36bff;margin-right:4px}
 </style>
 </head>
 <body>
@@ -229,7 +212,6 @@ canvas.chart{width:100%;height:160px;display:block}
   <div id="topbar">
     <div class="logo glow">SYSTEM</div>
     <div class="sp"></div>
-    <div class="chip" id="chipGold">💰 <b>0</b></div>
     <div class="chip" id="chipLv">LV <b>1</b></div>
     <button class="iconbtn" id="btnMusic" aria-label="Музыка">♪</button>
   </div>
@@ -249,7 +231,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
-const pick = a => a[Math.floor(Math.random() * a.length)];
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -257,11 +238,10 @@ const dkey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${
 const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); };
 const daysBetween = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
-const fmtTime = ms => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? pad(h) + ':' : '') + pad(m) + ':' + pad(s % 60); };
 const weekKey = (d = new Date()) => { const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dkey(x); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/* ---------------- constants ---------------- */
+/* ---------------- константы ---------------- */
 const STATS = {
   str: { n: 'СИЛА', d: 'зал, отжимания, силовые' },
   vit: { n: 'ЖИВУЧЕСТЬ', d: 'бег, кардио, сон, вода' },
@@ -278,120 +258,89 @@ const RANKS = [
   { id: 'S', c: '#ffcf4a', lv: 70 },
   { id: 'NATIONAL', c: '#ff5cf0', lv: 100, name: 'Национальный' },
 ];
-const RANK_TRIALS = {
-  D: ['Выполнить ежедневный квест 3 дня подряд', 'Пройти 2 мгновенных данжа (фокус)', 'Пробежать 3 км без остановки'],
-  C: ['Серия ежедневных квестов 7 дней', '50 отжиманий за один подход (можно с паузой 1 мин)', 'Прочитать 100 страниц'],
-  B: ['Серия ежедневных квестов 14 дней', 'Пробежать 5 км', 'Закрыть одни Врата ранга C или выше'],
-  A: ['Серия 21 день', '100 отжиманий за 10 минут', '10 часов фокуса за неделю'],
-  S: ['Серия 30 дней', 'Режим аниме выполнен 3 дня', 'Закрыть одни Врата ранга A или выше'],
-  NATIONAL: ['Серия 60 дней', 'Армия теней: 3 тени', 'Закрыть одни Врата ранга S'],
-};
-const GATE_RANKS = { E: { xp: 50, gold: 50, c: '#9aa7b8' }, D: { xp: 100, gold: 90, c: '#4ade80' }, C: { xp: 200, gold: 160, c: '#38bdf8' }, B: { xp: 350, gold: 260, c: '#a78bfa' }, A: { xp: 600, gold: 420, c: '#ff6b6b' }, S: { xp: 1000, gold: 700, c: '#ffcf4a' } };
-const SHADOW_RANKS = [
-  { n: 'Солдат', d: 30 }, { n: 'Элита', d: 60 }, { n: 'Рыцарь', d: 100 }, { n: 'Командир', d: 180 }, { n: 'Маршал', d: 365 },
-];
-const TITLES = {
-  awake:    { n: 'Пробуждённый', d: 'Получить право стать Игроком', b: 'нет бонуса', xp: 0 },
-  nogiveup: { n: 'Тот, кто не сдаётся', d: '7 дней подряд выполнять ежедневный квест', b: '+5% опыта', xp: .05 },
-  awakened: { n: 'Пробудившийся', d: '30 дней подряд', b: '+10% опыта', xp: .10 },
-  early:    { n: 'Ранняя пташка', d: 'Скрытое условие', b: '+3% опыта', xp: .03 },
-  bookworm: { n: 'Книжный червь', d: 'Прочитать 1000 страниц', b: '+5% опыта за ИНТ', xp: .05 },
-  gatebreaker: { n: 'Разрушитель врат', d: 'Закрыть 5 Врат', b: '+7% опыта', xp: .07 },
-  bosskiller: { n: 'Охотник на боссов', d: 'Пройти 20 данжей', b: '+5% опыта', xp: .05 },
-  survivor: { n: 'Выживший', d: 'Пережить Зону наказания', b: '+2% опыта', xp: .02 },
-  redwalker: { n: 'Идущий сквозь красное', d: 'Закрыть Красные врата', b: '+8% опыта', xp: .08 },
-  necro:    { n: 'Некромант', d: 'Пройти квест смены класса', b: '+12% опыта', xp: .12 },
-  monarch:  { n: 'Монарх теней', d: 'Некромант 80 ур. и 5 теней', b: '+20% опыта', xp: .20 },
-};
 const DEFAULT_TASKS = [
-  { id: 't1', name: 'Отжимания', base: 30, anime: 100, unit: 'раз', stat: 'str', skill: 'Сила рук', step: 5, kind: 'reps' },
-  { id: 't2', name: 'Приседания', base: 30, anime: 100, unit: 'раз', stat: 'str', skill: 'Сила ног', step: 5, kind: 'reps' },
-  { id: 't3', name: 'Скручивания', base: 30, anime: 100, unit: 'раз', stat: 'agi', skill: 'Стальной пресс', step: 5, kind: 'reps' },
-  { id: 't4', name: 'Бег', base: 2, anime: 10, unit: 'км', stat: 'vit', skill: 'Выносливость', step: 0.5, kind: 'run' },
-  { id: 't5', name: 'Чтение книги', base: 20, anime: 50, unit: 'стр', stat: 'int', skill: 'Скорочтение', step: 5, kind: 'pages' },
-  { id: 't6', name: 'Учёба', base: 60, anime: 120, unit: 'мин', stat: 'int', skill: 'Концентрация', step: 10, kind: 'study' },
+  { id: 't1', name: 'Отжимания', base: 30, anime: 100, unit: 'раз', stat: 'str', step: 5, kind: 'reps' },
+  { id: 't2', name: 'Приседания', base: 30, anime: 100, unit: 'раз', stat: 'str', step: 5, kind: 'reps' },
+  { id: 't3', name: 'Скручивания', base: 30, anime: 100, unit: 'раз', stat: 'agi', step: 5, kind: 'reps' },
+  { id: 't4', name: 'Бег', base: 2, anime: 10, unit: 'км', stat: 'vit', step: 0.5, kind: 'run' },
+  { id: 't5', name: 'Чтение книги', base: 20, anime: 50, unit: 'стр', stat: 'int', step: 5, kind: 'pages' },
+  { id: 't6', name: 'Учёба', base: 60, anime: 120, unit: 'мин', stat: 'int', step: 10, kind: 'study' },
 ];
-const URGENT = [
-  ['20 отжиманий', 5, 'str'], ['30 приседаний', 5, 'str'], ['Планка 2 минуты', 5, 'agi'], ['50 прыжков на скакалке', 5, 'agi'],
-  ['Выпить стакан воды и сделать 10 глубоких вдохов', 3, 'vit'], ['Выучить 10 английских слов', 10, 'int'], ['15 бёрпи', 6, 'str'],
-  ['Убрать рабочее место', 10, 'sen'], ['5 минут медитации', 7, 'sen'], ['Растяжка 5 минут', 7, 'agi'],
-];
-const RED_GATES = [
-  ['100 отжиманий за 20 минут', 30], ['Пробежать 5 км', 60], ['2 часа учёбы без телефона', 130], ['200 приседаний за 30 минут', 40],
-  ['Прочитать 50 страниц', 120], ['Тренировка 45 минут без перерывов', 60], ['300 прыжков на скакалке и 50 бёрпи', 40],
-];
-const SPECIAL = { potion: { n: 'Зелье восстановления', d: 'День отдыха без наказания', ic: '🧪', price: 300 },
-  key: { n: 'Ключ от данжа', d: 'Вход в мгновенный данж', ic: '🗝️', price: 120 },
-  box: { n: 'Случайный бокс', d: 'Случайная награда', ic: '🎁', price: 200 } };
 
-/* ---------------- state ---------------- */
+/* ---------------- состояние ---------------- */
 const SKEY = 'SYSTEM_SAVE_V1';
 function freshState() {
-  const today = dkey();
   return {
-    v: 1, awakened: false, name: '', created: Date.now(),
-    level: 1, xp: 0, points: 0, gold: 0,
+    v: 2, awakened: false, name: '', created: Date.now(),
+    level: 1, xp: 0, points: 0,
     stats: { str: 10, vit: 10, agi: 10, int: 10, sen: 10 },
-    hp: 200, mp: 60, fatigue: 0, lastTick: Date.now(),
-    rank: 'E', cls: 'Нет', title: 'awake', titles: ['awake'],
-    settings: { sfx: true, music: false, musicMode: 'auto', voice: true, vibe: true, animeMode: false,
-      times: { morning: '06:00', warn1: '21:00', warn2: '23:00' }, notif: false },
+    rank: 'E',
+    settings: { sfx: true, music: false, musicMode: 'auto', vibe: true, animeMode: false,
+      times: { morning: '06:00', warn1: '21:00', warn2: '23:00' } },
     tasks: DEFAULT_TASKS.map(t => ({ ...t })),
     diff: 1, diffWeek: weekKey(), animeUnlocked: false,
-    daily: null, lastDay: today,
-    history: {}, streak: 0, best: 0, animeDays: 0,
-    penalty: { zoneUntil: 0, quest: null },
-    protect: {}, // dkey -> true (зелье)
-    inv: { potion: 0, key: 2, box: 1 },
-    shop: [
-      { id: uid(), n: '30 минут игр', p: 150, lv: 1, ic: '🎮' },
-      { id: uid(), n: 'Вкусняшка', p: 120, lv: 1, ic: '🍫' },
-      { id: uid(), n: 'Фильм вечером', p: 300, lv: 3, ic: '🎬' },
-    ],
-    bought: [],
-    gates: [], redGate: null, gatesCleared: 0, redCleared: 0,
-    dungeons: [], dungeonCount: 0, focusRun: null,
-    gym: { log: [], pr: {} },
-    boss: null,
-    urgent: null, urgentDay: '',
-    hidden: [], secretTaps: 0,
-    job: null,
-    habits: [],
-    skills: {},
-    books: [], pagesTotal: 0,
-    xpLog: {}, // dkey -> xp
-    notified: {}, // dkey+slot
-    redDay: '', doubleNotified: '',
-    reassess: null,
+    daily: null, lastDay: dkey(),
+    history: {}, streak: 0, best: 0,
+    xpLog: {}, notified: {},
   };
+}
+const num = (v, d, min = 0) => (typeof v === 'number' && isFinite(v) && v >= min) ? v : d;
+/* Переносит любое сохранение (в т.ч. старой версии с HP, золотом, вратами и т.д.)
+   в новый формат: берёт только нужные поля, остальное отбрасывает. */
+function migrate(o) {
+  const f = freshState();
+  if (!o || typeof o !== 'object') return f;
+  const s = f;
+  s.awakened = !!o.awakened;
+  s.name = typeof o.name === 'string' ? o.name : '';
+  s.created = num(o.created, f.created);
+  s.level = Math.floor(num(o.level, 1, 1));
+  s.xp = Math.floor(num(o.xp, 0));
+  s.points = Math.floor(num(o.points, 0));
+  for (const k in STATS) s.stats[k] = Math.floor(num(o.stats?.[k], 10));
+  const os = o.settings || {};
+  for (const k of ['sfx', 'music', 'vibe', 'animeMode']) if (typeof os[k] === 'boolean') s.settings[k] = os[k];
+  if (['auto', 'battle', 'calm'].includes(os.musicMode)) s.settings.musicMode = os.musicMode;
+  for (const k of ['morning', 'warn1', 'warn2']) if (/^\d\d:\d\d$/.test(os.times?.[k] || '')) s.settings.times[k] = os.times[k];
+  if (Array.isArray(o.tasks) && o.tasks.length) s.tasks = o.tasks.filter(t => t && typeof t === 'object').map(t => ({
+    id: String(t.id || uid()), name: String(t.name || 'Задание'), base: num(+t.base, 10, .1), anime: num(+t.anime, 0),
+    unit: String(t.unit || 'раз'), stat: STATS[t.stat] ? t.stat : 'str', step: num(+t.step, 1, .1), kind: t.kind || 'reps',
+  }));
+  s.diff = num(o.diff, 1, 1);
+  if (typeof o.diffWeek === 'string') s.diffWeek = o.diffWeek;
+  s.animeUnlocked = !!o.animeUnlocked;
+  if (!s.animeUnlocked) s.settings.animeMode = false;
+  if (o.daily && typeof o.daily.date === 'string' && Array.isArray(o.daily.tasks)) s.daily = {
+    date: o.daily.date, done: !!o.daily.done, anime: !!o.daily.anime, doneAt: o.daily.doneAt || 0,
+    tasks: o.daily.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: num(+t.step, 1, .1), target: num(+t.target, 1, .1), count: num(+t.count, 0),
+      paid: num(+t.paid, Math.min(1, num(+t.count, 0) / num(+t.target, 1, .1))) })),
+  };
+  if (typeof o.lastDay === 'string') s.lastDay = o.lastDay;
+  if (o.history && typeof o.history === 'object') for (const [k, h] of Object.entries(o.history)) {
+    if (h?.ok) s.history[k] = { ok: true, anime: !!h.anime }; else if (h?.fail) s.history[k] = { fail: true }; else if (h?.rest) s.history[k] = { rest: true };
+  }
+  s.streak = Math.floor(num(o.streak, 0)); s.best = Math.max(s.streak, Math.floor(num(o.best, 0)));
+  if (o.xpLog && typeof o.xpLog === 'object') s.xpLog = o.xpLog;
+  if (o.notified && typeof o.notified === 'object') s.notified = o.notified;
+  s.rank = rankForLevel(s.level).id;   // ранг теперь зависит только от уровня
+  return s;
 }
 let S;
 function load() {
-  try { S = JSON.parse(localStorage.getItem(SKEY)); } catch (e) { S = null; }
-  if (!S || !S.v) S = freshState();
-  const f = freshState();
-  for (const k in f) if (S[k] === undefined) S[k] = f[k];
-  for (const k in f.settings) if (S.settings[k] === undefined) S.settings[k] = f.settings[k];
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(SKEY)); } catch (e) { raw = null; }
+  S = migrate(raw);
+  if (raw && raw.v !== 2) save(); // сохранить уже в новом формате
 }
 function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { toast('Ошибка сохранения'); } }
 
-/* ---------------- derived ---------------- */
-const maxHp = () => 100 + S.stats.vit * 10;
-const maxMp = () => 30 + S.stats.int * 3 + S.stats.sen * 2;
+/* ---------------- производные ---------------- */
 const xpNeed = l => Math.round(100 + (l - 1) * 40 + Math.pow(l - 1, 1.6) * 6);
 const rankObj = id => RANKS.find(r => r.id === id) || RANKS[0];
 const rankName = id => rankObj(id).name || id;
-const titleBonus = () => (TITLES[S.title]?.xp || 0) + (S.cls === 'Некромант' ? .0 : 0);
-const isDoubleDay = (d = new Date()) => {
-  const y = d.getFullYear(), m = d.getMonth();
-  const dim = new Date(y, m + 1, 0).getDate();
-  const day = ((y * 31 + m * 17 + 7) % (dim - 2)) + 2;
-  return d.getDate() === day;
-};
-const shadowCount = () => S.habits.filter(h => h.shadow).length;
-const totalStats = () => Object.values(S.stats).reduce((a, b) => a + b, 0);
+function rankForLevel(l) { let r = RANKS[0]; for (const x of RANKS) if (l >= x.lv) r = x; return r; }
+const nextRank = () => RANKS[RANKS.findIndex(r => r.id === S.rank) + 1] || null;
 
-/* ---------------- toast ---------------- */
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t); setTimeout(() => t.remove(), 2700);
@@ -462,18 +411,7 @@ const AU = {
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .1); g.gain.setValueAtTime(.12, t + dur - .3); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(f); f.connect(g); g.connect(this.sfxBus); o.start(t); o.stop(t + dur + .1);
     this.osc('square', 55, t, dur, .05, null, .2); },
-  arise() { if (!this.ok()) return; const t = this.t;
-    [36.7, 37.1, 55, 73.4].forEach(f => { const { g } = this.osc('sawtooth', f, t, 5, .07, null, 1.5); const lp = this.ctx.createBiquadFilter(); });
-    const { fl } = this.noise(t, 4.5, .12, 'lowpass', 120, 4); fl.frequency.exponentialRampToValueAtTime(900, t + 2.3); fl.frequency.exponentialRampToValueAtTime(100, t + 4.5);
-    const hit = this.osc('sine', 90, t + 2.2, 2.5, .6); hit.o.frequency.exponentialRampToValueAtTime(30, t + 4.5);
-    this.noise(t + 2.2, 1, .35, 'lowpass', 600, 1);
-    [146.8, 174.6, 220, 293.7].forEach(f => { const { g } = this.osc('sawtooth', f, t + 2.2, 3, .025, null, .3); this.toRev(g); }); },
   rankUp() { this.levelUp(); },
-  boss() { if (!this.ok()) return; const t = this.t;
-    [220, 277.2, 329.6, 440].forEach((f, i) => { const { g } = this.osc('sawtooth', f, t + i * .12, 1.4, .05); this.toRev(g); });
-    this.osc('sine', 60, t, 1.5, .4).o.frequency.exponentialRampToValueAtTime(30, t + 1.5); },
-  purple() { if (!this.ok()) return; const t = this.t;
-    [415.3, 523.25, 622.25, 830.6].forEach((f, i) => { const { g } = this.osc('sine', f, t + i * .09, 1.6, .07); this.toRev(g); }); },
 };
 
 /* ---------------- MUSIC (генеративная) ---------------- */
@@ -552,26 +490,6 @@ function musicFor(ctx) { // ctx: 'battle' | 'calm' | null
   MUSIC.start(ctx || 'calm');
 }
 function updMusicBtn() { const b = $('#btnMusic'); if (b) { b.style.opacity = MUSIC.mode ? 1 : .45; b.textContent = MUSIC.mode === 'battle' ? '⚔' : '♪'; } }
-
-/* ---------------- VOICE ---------------- */
-const VOICE = {
-  v: null,
-  pickVoice() {
-    const vs = speechSynthesis.getVoices().filter(v => /^ru/i.test(v.lang));
-    this.v = vs.find(v => /yuri|юрий|dmitri|pavel|male|maxim|milena/i.test(v.name)) || vs[0] || null;
-  },
-  say(text) {
-    if (!S?.settings.voice || !('speechSynthesis' in window)) return;
-    try {
-      if (!this.v) this.pickVoice();
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[\[\]«»]/g, '').slice(0, 260));
-      u.lang = 'ru-RU'; if (this.v) u.voice = this.v; u.pitch = .1; u.rate = .88; u.volume = 1;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  },
-};
-if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => VOICE.pickVoice();
 </script>
 <script>
 /* =====================================================================
@@ -605,10 +523,6 @@ const FX = {
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = Math.random() * 9 + 2; this.ps.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, l: 1, r: Math.random() * 3 + 1, c: color }); }
     this.run();
   },
-  smoke(n = 160) {
-    for (let i = 0; i < n; i++) this.ps.push({ x: innerWidth / 2 + (Math.random() - .5) * innerWidth, y: innerHeight + Math.random() * 80, vx: (Math.random() - .5) * 1.2, vy: -(Math.random() * 2.5 + .8), l: 1.6, r: Math.random() * 40 + 20, c: 'smoke' });
-    this.run();
-  },
   run() {
     if (this.running) return; this.running = true;
     const step = () => {
@@ -616,8 +530,7 @@ const FX = {
       this.ps = this.ps.filter(p => p.l > 0);
       for (const p of this.ps) {
         p.x += p.vx; p.y += p.vy;
-        if (p.c === 'smoke') { p.l -= .006; p.r += .4; const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, `rgba(40,10,70,${.25 * Math.min(1, p.l)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
-        else { p.vy += .12; p.vx *= .985; p.l -= .012; x.globalAlpha = Math.max(0, p.l); x.fillStyle = p.c; x.shadowColor = p.c; x.shadowBlur = 12; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); x.globalAlpha = 1; x.shadowBlur = 0; }
+        { p.vy += .12; p.vx *= .985; p.l -= .012; x.globalAlpha = Math.max(0, p.l); x.fillStyle = p.c; x.shadowColor = p.c; x.shadowBlur = 12; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); x.globalAlpha = 1; x.shadowBlur = 0; }
       }
       if (this.ps.length) requestAnimationFrame(step); else { this.running = false; x.clearRect(0, 0, this.c.width, this.c.height); }
     };
@@ -645,7 +558,7 @@ async function typeInto(el, text, speed = 26) {
 }
 
 /* ---------------- модальные окна Системы ----------------
-   sysWin({title, text, html, color, buttons:[{t, cls, fn, keep}], voice, sound, lock})  */
+   sysWin({title, text, html, color, buttons:[{t, cls, fn, keep}], sound})  */
 let winQueue = [], winOpen = false;
 function sysWin(o) { return new Promise(res => { winQueue.push({ ...o, res }); if (!winOpen) nextWin(); }); }
 async function nextWin() {
@@ -655,10 +568,9 @@ async function nextWin() {
   const w = document.createElement('div'); w.className = 'win open-anim ' + (o.color || '');
   w.innerHTML = `<div class="wtitle">${o.title ? esc(o.title) : ''}</div><p class="wtext" style="white-space:pre-line;text-align:${o.align || 'center'}"></p>${o.html || ''}<div class="row wrap mt wbtns" style="justify-content:center"></div>`;
   ov.appendChild(w);
-  (o.sound || (o.color === 'red' ? 'error' : o.color === 'purple' ? 'purple' : 'ding')) && (AU[o.sound || (o.color === 'red' ? 'error' : o.color === 'purple' ? 'purple' : 'ding')]?.());
+  AU[o.sound || (o.color === 'red' ? 'error' : 'ding')]?.();
   setTimeout(() => AU.whoosh(), 60);
   vibe(30);
-  if (o.voice !== false && (o.text || o.title)) VOICE.say((o.voiceText || ((o.title || '') + '. ' + (o.text || ''))));
   const bw = w.querySelector('.wbtns');
   const btns = o.buttons || [{ t: 'OK' }];
   const close = (val) => { o.res(val); w.style.transition = 'transform .25s, opacity .25s'; w.style.transform = 'scaleY(.01)'; w.style.opacity = '0'; setTimeout(nextWin, 230); };
@@ -684,27 +596,12 @@ function fxRankUp(rank) {
   const r = rankObj(rank);
   AU.rankUp(); vibe([100, 50, 100, 50, 500]);
   setTimeout(() => { FX.flash(r.c); FX.shake(); FX.burst(r.c, 220); FX.burst('#ffffff', 60); FX.big(rankName(rank) + '-РАНГ', 'РАНГ ПОВЫШЕН', '', r.c); }, 1150);
-  VOICE.say('Ранг повышен. ' + rankName(rank) + ' ранг.');
-}
-function fxArise(name) {
-  return new Promise(res => {
-    const d = document.createElement('div'); d.id = 'arise'; d.className = 'fs';
-    d.innerHTML = `<div class="eyes"><i></i><i></i></div><div class="ariseTxt">ARISE</div><div class="t-purple glow mt" style="opacity:0;animation:ariseIn 1s 3.4s forwards;letter-spacing:.2em">${esc(name || '')}</div>`;
-    document.body.appendChild(d);
-    MUSIC.stop(true); AU.arise(); FX.smoke(); vibe([300, 100, 600]);
-    setTimeout(() => VOICE.say('Восстань.'), 2100);
-    setTimeout(() => { FX.flash('#8a2be2'); FX.burst('#b36bff', 120); }, 2250);
-    d.onclick = () => { if (Date.now() - t0 > 3500) { d.remove(); res(); } };
-    const t0 = Date.now(); setTimeout(() => { if (d.isConnected) { d.remove(); res(); } }, 7000);
-  });
 }
 </script>
 <script>
 /* =====================================================================
-   ЛОГИКА ИГРЫ
+   ЛОГИКА: ежедневный квест, опыт, уровни, ранги, наказание
    ===================================================================== */
-const PHYS = t => t.kind === 'reps' || t.kind === 'run' || ['str', 'agi', 'vit'].includes(t.stat) && t.kind !== 'pages' && t.kind !== 'study';
-
 function roundStep(v, step) { return Math.max(step, Math.round(v / step) * step); }
 function taskTarget(t) {
   if (S.settings.animeMode && t.anime) return t.anime;
@@ -712,121 +609,53 @@ function taskTarget(t) {
   return t.anime ? Math.min(v, t.anime) : v;
 }
 function makeDaily(day = dkey()) {
-  return { date: day, tasks: S.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, skill: t.skill, kind: t.kind, step: t.step || 1, target: taskTarget(t), count: 0 })), done: false, anime: S.settings.animeMode, doneAt: 0 };
+  return { date: day, tasks: S.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: t.step || 1, target: taskTarget(t), count: 0 })), done: false, anime: S.settings.animeMode, doneAt: 0 };
 }
 function ensureDaily() { if (!S.daily || S.daily.date !== dkey()) S.daily = makeDaily(); }
 const dailyProgress = () => { const ts = S.daily.tasks; return ts.length ? ts.reduce((a, t) => a + Math.min(1, t.count / t.target), 0) / ts.length : 0; };
+const TASK_XP = 15;
+const questBonus = () => 40 + S.level * 2;
 
-/* ---------- опыт, уровни, золото ---------- */
-function xpMult() {
-  let m = 1 + (TITLES[S.title]?.xp || 0);
-  if (isDoubleDay()) m *= 2;
-  return m;
-}
-function gainXP(n, src = '') {
-  if (S.penalty.quest) { toast('⚠ Опыт заблокирован: выполните штрафной квест'); return 0; }
-  n = Math.round(n * xpMult());
+/* ---------- опыт и уровни ---------- */
+function gainXP(n) {
+  n = Math.round(n); if (n <= 0) return 0;
   S.xp += n; const k = dkey(); S.xpLog[k] = (S.xpLog[k] || 0) + n;
   let ups = 0;
   while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += 5; ups++; }
+  save(); refreshTop();
   if (ups) {
-    S.hp = maxHp(); S.mp = maxMp(); S.fatigue = 0;
-    save(); fxLevelUp(S.level);
+    fxLevelUp(S.level);
     setTimeout(() => {
-      sysWin({ title: '[LEVEL UP]', color: 'gold', sound: 'complete', text: `Уровень повышен: ${S.level}.\nПолучено очков характеристик: ${ups * 5}.\nHP, MP и Усталость полностью восстановлены.`, voiceText: 'Уровень повышен.' });
-      afterLevel();
+      sysWin({ title: '[LEVEL UP]', color: 'gold', sound: 'complete', text: `Уровень повышен: ${S.level}.\nПолучено очков характеристик: ${ups * 5}.` }).then(checkRank);
+      render();
     }, 2900);
   }
-  save(); refreshTop();
   return n;
 }
-function gainGold(n) { S.gold += Math.round(n); save(); refreshTop(); }
-function afterLevel() {
-  checkTitles();
-  if (S.level >= 40 && !S.job) {
-    S.job = { state: 'offered' }; save();
-    sysWin({ title: '[QUEST: Смена класса]', color: 'purple', text: 'Игрок достиг 40 уровня.\nДоступен квест смены класса.\n7 дней испытаний: ежедневный квест + данж фокуса 50 минут каждый день.\nНаграда: новый класс.', buttons: [{ t: 'Позже', cls: 'ghost' }, { t: 'Принять', cls: 'purple', fn: () => startJob() }] });
-  }
-  if (S.cls === 'Некромант' && S.level >= 80 && shadowCount() >= 5) {
-    S.cls = 'Монарх теней'; unlockTitle('monarch'); save();
-    sysWin({ title: '[SYSTEM]', color: 'purple', text: 'Класс изменён.\nКласс: Монарх теней.' });
-  }
-}
-function damage(n, why) {
-  S.hp = Math.max(0, S.hp - Math.round(n));
-  if (S.hp <= 0) {
-    const lost = Math.round(S.gold * .2); S.gold -= lost; S.xp = 0; S.hp = Math.round(maxHp() * .5);
-    sysWin({ title: '[ВНИМАНИЕ]', color: 'red', sound: 'error', text: `HP упало до нуля.\nОпыт текущего уровня потерян. Потеряно золота: ${lost}.\nHP частично восстановлено.` });
-  }
-  save();
-}
-
-/* ---------- навыки ---------- */
-function skillGain(name, amt) {
-  if (!name) return;
-  let sk = S.skills[name], isNew = false;
-  if (!sk) { sk = S.skills[name] = { lv: 1, xp: 0 }; isNew = true; }
-  sk.xp += amt;
-  let up = false; while (sk.xp >= sk.lv * 40) { sk.xp -= sk.lv * 40; sk.lv++; up = true; }
-  save();
-  if (isNew) { newSkills.push(name); clearTimeout(newSkillT); newSkillT = setTimeout(() => { const l = newSkills.splice(0); sysWin({ title: '[Получен новый навык]', text: l.map(n => `«${n} Lv.1»`).join('\n'), sound: 'ding' }); }, 700); }
-  else if (up) toast(`Навык «${name}» → Lv.${sk.lv}`);
-}
-let newSkills = [], newSkillT = null;
-
-/* ---------- титулы ---------- */
-function unlockTitle(id) {
-  if (S.titles.includes(id)) return;
-  S.titles.push(id); save();
-  sysWin({ title: '[Получен титул]', color: 'gold', sound: 'complete', text: `«${TITLES[id].n}»\nЭффект: ${TITLES[id].b}.`, buttons: [{ t: 'Позже', cls: 'ghost' }, { t: 'Экипировать', cls: 'gold', fn: () => { S.title = id; save(); render(); } }] });
-}
-function checkTitles() {
-  if (S.streak >= 7) unlockTitle('nogiveup');
-  if (S.streak >= 30) unlockTitle('awakened');
-  if (S.pagesTotal >= 1000) unlockTitle('bookworm');
-  if (S.gatesCleared >= 5) unlockTitle('gatebreaker');
-  if (S.dungeonCount >= 20) unlockTitle('bosskiller');
-  if (S.redCleared >= 1) unlockTitle('redwalker');
-}
-
-/* ---------- скрытые квесты ---------- */
-const HIDDEN = {
-  night: { n: 'Ночной охотник', d: 'Зайти в Систему между 00:00 и 04:00', r: () => { S.inv.box++; return '+1 Случайный бокс'; } },
-  early: { n: 'Ранняя пташка', d: 'Выполнить ежедневный квест до 7:00', r: () => { unlockTitle('early'); S.points += 2; return '+2 очка, титул «Ранняя пташка»'; } },
-  curious: { n: 'Любопытство', d: 'Нажать на своё имя 7 раз', r: () => { S.gold += 100; return '+100 золота'; } },
-  triple: { n: 'Марафон подземелий', d: '3 данжа за день', r: () => { S.inv.key += 2; S.points += 1; return '+2 Ключа, +1 очко'; } },
-  overkill: { n: 'Сверх нормы', d: 'Сделать задание ×2 от нормы', r: () => { S.points += 2; return '+2 очка'; } },
-  reader: { n: 'Последняя страница', d: 'Дочитать книгу', r: () => { S.stats.int += 1; return 'ИНТЕЛЛЕКТ +1'; } },
-  red: { n: 'Сквозь красное', d: 'Выжить в Красных вратах', r: () => { S.inv.potion++; return '+1 Зелье восстановления'; } },
-  survivor: { n: 'Выживший', d: 'Выполнить штрафной квест', r: () => { unlockTitle('survivor'); return 'Титул «Выживший»'; } },
-};
-function hidden(id) {
-  if (S.hidden.includes(id)) return; S.hidden.push(id);
-  const reward = HIDDEN[id].r(); save();
-  sysWin({ title: '[Скрытый квест выполнен]', color: 'purple', text: `«${HIDDEN[id].n}»\nНаграда: ${reward}.` });
+/* Ранг растёт сам по уровню */
+function checkRank() {
+  const r = rankForLevel(S.level);
+  if (RANKS.indexOf(r) <= RANKS.findIndex(x => x.id === S.rank)) return;
+  S.rank = r.id; save();
+  fxRankUp(r.id);
+  setTimeout(() => { sysWin({ title: '[Ранг повышен]', color: 'gold', sound: 'complete', text: `Новый ранг Игрока: ${rankName(r.id)}.` }); render(); }, 2800);
 }
 
 /* ---------- ежедневный квест ---------- */
 function addTask(id, delta) {
   ensureDaily();
   const t = S.daily.tasks.find(x => x.id === id); if (!t) return;
-  if (delta > 0 && PHYS(t) && S.fatigue >= 100) {
-    AU.error(); sysWin({ title: '[ВНИМАНИЕ]', color: 'red', text: 'Усталость: 100.\nТребуется отдых. Восстановитесь, прежде чем продолжать физические задания.' }); return;
-  }
   const before = t.count;
   t.count = Math.max(0, +(t.count + delta).toFixed(2));
-  const gained = Math.max(0, Math.min(t.count, t.target) - Math.min(before, t.target));
   if (delta > 0) {
     AU.click(); vibe(12);
-    if (PHYS(t)) S.fatigue = clamp(S.fatigue + (delta / t.target) * 14, 0, 100);
-    if (t.kind === 'study') S.mp = clamp(S.mp + 2, 0, maxMp());
-    skillGain(t.skill, Math.max(1, Math.round(delta / (t.step || 1))));
-    if (gained > 0) gainXP(Math.round(gained / t.target * 15));
+    // опыт за задание начисляется один раз (минус/плюс не дают повторного опыта)
+    const frac = Math.min(t.count, t.target) / t.target, pay = frac - (t.paid || 0);
+    if (pay > 0) { t.paid = frac; gainXP(pay * TASK_XP); }
     if (before < t.target && t.count >= t.target) { AU.complete(); toast(`✔ ${t.name}: выполнено`); }
-    if (t.count >= t.target * 2) hidden('overkill');
   }
   save();
-  if (!S.daily.done && S.daily.tasks.every(x => x.count >= x.target)) completeDaily();
+  if (!S.daily.done && S.daily.tasks.length && S.daily.tasks.every(x => x.count >= x.target)) completeDaily();
   render();
 }
 function completeDaily() {
@@ -835,56 +664,32 @@ function completeDaily() {
   S.streak = (S.history[y]?.ok || S.history[y]?.rest) ? S.streak + 1 : 1;
   S.best = Math.max(S.best, S.streak);
   S.history[dkey()] = { ok: true, anime: d.anime };
-  if (d.anime) S.animeDays++;
-  S.hp = maxHp(); S.mp = maxMp(); S.fatigue = 0;
-  S.points += 3; S.inv.box++; S.inv.key++;
-  const g = 60 + S.level * 5; S.gold += g;
-  if (S.job?.state === 'active') S.job.days[dkey()] = { ...(S.job.days[dkey()] || {}), daily: true };
+  S.points += 3;
+  const bonus = questBonus();
   save();
   FX.burst('#5ff4ff', 80); FX.flash('rgba(79,195,255,.6)');
-  sysWin({ title: '[QUEST COMPLETE]', sound: 'complete', text: `Ежедневный квест выполнен.\nНаграды:\n• Полное восстановление\n• +3 очка характеристик\n• Случайный бокс ×1\n• Ключ от данжа ×1\n• Золото +${g}`, voiceText: 'Квест выполнен. Награды получены.',
-    buttons: [{ t: 'OK' }, { t: 'Открыть бокс', cls: 'gold', fn: () => { setTimeout(openBox, 300); } }] });
-  gainXP(40 + S.level * 2);
-  if (new Date().getHours() < 7) hidden('early');
-  checkTitles(); checkJob();
+  sysWin({ title: '[QUEST COMPLETE]', sound: 'complete', text: `Ежедневный квест выполнен.\nНаграды:\n• Опыт +${bonus}\n• +3 очка характеристик\n\nСерия: ${S.streak} дн.` });
+  gainXP(bonus);
 }
 
-/* ---------- бокс ---------- */
-function openBox() {
-  if (S.inv.box <= 0) return toast('Нет боксов');
-  S.inv.box--;
-  const roll = Math.random(); let txt;
-  if (roll < .3) { const g = rnd(50, 200); S.gold += g; txt = `Золото +${g}`; }
-  else if (roll < .5) { S.inv.key++; txt = 'Ключ от данжа ×1'; }
-  else if (roll < .62) { S.inv.potion++; txt = 'Зелье восстановления ×1'; }
-  else if (roll < .8) { S.points += 1; txt = 'Очко характеристик +1'; }
-  else if (roll < .95) { const x = rnd(40, 120); save(); gainXP(x); txt = `Опыт +${x}`; }
-  else { S.points += 3; S.gold += 300; txt = 'РЕДКАЯ НАГРАДА: +3 очка, +300 золота'; }
-  save(); FX.burst('#ffcf4a', 70);
-  sysWin({ title: '[Случайный бокс]', color: 'gold', sound: 'complete', text: `Получено: ${txt}` });
-  render();
-}
-function usePotion() {
-  if (S.inv.potion <= 0) return;
-  const k = dkey();
-  if (S.protect[k]) return toast('Зелье уже действует сегодня');
-  S.inv.potion--; S.protect[k] = true; S.hp = maxHp(); S.fatigue = 0; save();
-  sysWin({ title: '[Зелье восстановления]', text: 'Зелье использовано.\nСегодня — день отдыха. Наказание за невыполнение ежедневного квеста не применяется. Серия сохраняется.' });
-  render();
+/* ---------- характеристики ---------- */
+function addStat(k) {
+  if (S.points <= 0 || !STATS[k]) return;
+  S.points--; S.stats[k]++;
+  AU.click(); vibe(10); save(); render();
 }
 
-/* ---------- смена дня / наказание ---------- */
+/* ---------- смена дня и наказание ---------- */
 function rollover() {
   const today = dkey();
   if (S.lastDay === today) return;
-  let missed = [];
+  let missed = 0;
+  const start = dkey(new Date(S.created));
   for (let d = S.lastDay; d < today; d = addDays(d, 1)) {
-    if (S.history[d]?.ok) continue;
-    if (S.protect[d]) { S.history[d] = { rest: true }; continue; }
-    if (d < dkey(new Date(S.created))) continue;
-    S.history[d] = { fail: true }; missed.push(d);
+    if (S.history[d]?.ok || S.history[d]?.rest || d < start) continue;
+    S.history[d] = { fail: true }; missed++;
   }
-  // сложность растёт каждую неделю
+  // сложность растёт сама: +5–10% в неделю
   const wk = weekKey();
   if (wk !== S.diffWeek) {
     const weeks = Math.max(1, Math.round(daysBetween(S.diffWeek, wk) / 7));
@@ -892,246 +697,43 @@ function rollover() {
     S.diffWeek = wk;
     if (!S.animeUnlocked && (S.diff >= 2 || S.level >= 25)) unlockAnime();
   }
-  // привычки
-  S.habits.forEach(h => {
-    if (!h.lastDone) return;
-    const gap = daysBetween(h.lastDone, today) - 1;
-    if (gap <= 0) return;
-    if (h.shadow) {
-      h.hp = (h.hp ?? 100) - 34 * gap;
-      if (h.hp <= 0) { h.shadow = false; h.streak = 0; h.hp = 100; setTimeout(() => sysWin({ title: '[SYSTEM]', color: 'purple', text: `Тень «${h.sname}» рассеялась.\nПривычка «${h.name}» заброшена.` }), 800); }
-      else setTimeout(() => toast(`Тень «${h.sname}» слабеет (${h.hp}%)`), 1200);
-    } else h.streak = 0;
-  });
-  if (S.job?.state === 'active') checkJob(true);
   S.lastDay = today; S.daily = makeDaily(today);
-  if (missed.length) {
-    S.streak = 0;
-    damage(maxHp() * .35 * Math.min(missed.length, 2), 'missed');
-    S.penalty.zoneUntil = Date.now() + 4 * 3600e3;
-    S.penalty.quest = { items: [
-      { t: `Штрафной: ${Math.round(50 * S.diff)} приседаний`, done: false },
-      { t: `Штрафной: ${Math.round(30 * S.diff)} отжиманий`, done: false },
-      { t: `Штрафной: ${(2 * S.diff).toFixed(1)} км бега или 30 мин ходьбы`, done: false },
-    ], from: missed[missed.length - 1] };
+  if (missed) {
+    const lost = Math.floor(S.xp / 2);
+    S.streak = 0; S.xp -= lost;
     save();
-    setTimeout(showPenaltyZone, 600);
+    setTimeout(() => showPenalty(lost), 600);
   }
   save();
 }
 function unlockAnime() {
   S.animeUnlocked = true; save();
-  sysWin({ title: '[SYSTEM]', color: 'gold', text: 'Открыт «Режим аниме».\n100 отжиманий, 100 приседаний, 100 скручиваний, 10 км бега.\nВключается в разделе Квесты.' });
+  sysWin({ title: '[SYSTEM]', color: 'gold', text: 'Открыт «Режим аниме».\n100 отжиманий, 100 приседаний, 100 скручиваний, 10 км бега.\nВключается на экране «Квест».' });
 }
-function showPenaltyZone() {
+function showPenalty(lost) {
   if (document.getElementById('penalty')) return;
   const d = document.createElement('div'); d.id = 'penalty'; d.className = 'fs';
   d.innerHTML = `<div class="win red open-anim" style="width:100%;max-width:420px">
     <div class="wtitle">[ВНИМАНИЕ]</div>
     <p class="pt center" style="white-space:pre-line"></p>
-    <div class="timerBig t-red" id="penTimer">04:00:00</div>
-    <p class="sub center">Штрафной квест добавлен. Пока он не выполнен, опыт не начисляется.</p>
+    <p class="sub center mt">Потеряно опыта: ${lost}. Уровень сохранён.</p>
     <button class="btn red full mt" id="penClose">Принять</button></div>`;
   document.body.appendChild(d);
   BG.tint = [255, 59, 78];
-  vibe([400, 200, 400, 200, 400]); AU.siren(5);
-  typeInto(d.querySelector('.pt'), 'Ежедневный квест не выполнен.\nВы перемещены в Зону наказания.\nДлительность: 4 часа.', 35);
-  VOICE.say('Внимание. Вы перемещены в зону наказания. Длительность: четыре часа.');
-  const iv = setInterval(() => { const el = $('#penTimer'); if (!el) return clearInterval(iv); el.textContent = fmtTime(S.penalty.zoneUntil - Date.now()); }, 500);
-  d.querySelector('#penClose').onclick = () => { AU.click(); d.remove(); clearInterval(iv); BG.tint = [79, 195, 255]; go('quests'); };
-}
-function penaltyItem(i) {
-  const q = S.penalty.quest; if (!q) return;
-  q.items[i].done = !q.items[i].done; AU.click();
-  if (q.items.every(x => x.done)) {
-    S.penalty.quest = null; save();
-    sysWin({ title: '[SYSTEM]', text: 'Штрафной квест выполнен.\nНачисление опыта восстановлено.' });
-    hidden('survivor');
-  }
-  save(); render();
+  vibe([400, 200, 400, 200, 400]); AU.siren(4);
+  typeInto(d.querySelector('.pt'), 'Ежедневный квест не выполнен.\nНаказание: серия сброшена, потеряна половина опыта текущего уровня.', 30);
+  d.querySelector('#penClose').onclick = () => { AU.click(); d.remove(); BG.tint = [79, 195, 255]; render(); };
 }
 
-/* ---------- характеристики ---------- */
-function addStat(k) {
-  if (S.points <= 0) return;
-  S.points--; S.stats[k]++;
-  if (k === 'vit') S.hp = Math.min(maxHp(), S.hp + 10);
-  if (k === 'int' || k === 'sen') S.mp = Math.min(maxMp(), S.mp + 3);
-  AU.click(); vibe(10); save(); render();
-}
-function rest() {
-  const last = S.lastRest || 0;
-  if (Date.now() - last < 90 * 60e3) return toast('Отдых доступен раз в 1.5 часа');
-  S.lastRest = Date.now(); S.fatigue = Math.max(0, S.fatigue - 40); S.hp = Math.min(maxHp(), S.hp + 15); save();
-  sysWin({ title: '[Отдых]', text: 'Восстановление выполнено.\nУсталость −40, HP +15.' }); render();
-}
-function logSleep(h) {
-  h = +h; if (!(h > 0)) return;
-  const k = dkey(); S.sleepLog = S.sleepLog || {};
-  if (S.sleepLog[k]) return toast('Сон за сегодня уже записан');
-  S.sleepLog[k] = h;
-  if (h < 6) { damage(maxHp() * .15); sysWin({ title: '[ВНИМАНИЕ]', color: 'red', text: `Сон: ${h} ч.\nНедостаток сна. HP −15%.` }); }
-  else { S.hp = Math.min(maxHp(), S.hp + (h >= 7 ? 40 : 15)); S.fatigue = Math.max(0, S.fatigue - (h >= 7 ? 50 : 20)); skillGain('Восстановление', 2); toast(`Сон ${h} ч записан. HP восстановлено`); }
-  save(); render();
-}
-function addWater() {
-  const k = dkey(); S.water = S.water || {}; S.water[k] = (S.water[k] || 0) + 1;
-  if (S.water[k] <= 8) S.hp = Math.min(maxHp(), S.hp + 3);
-  if (S.water[k] === 8) { skillGain('Гидратация', 3); toast('💧 Норма воды выполнена'); }
-  AU.click(); save(); render();
-}
-
-/* ---------- переоценка ранга ---------- */
-function nextRank() { const i = RANKS.findIndex(r => r.id === S.rank); return RANKS[i + 1] || null; }
-function startReassess() {
-  const n = nextRank(); if (!n) return;
-  if (S.level < n.lv) return sysWin({ title: '[Переоценка ранга]', text: `Недостаточный уровень.\nТребуется уровень ${n.lv}.` });
-  S.reassess = { rank: n.id, items: RANK_TRIALS[n.id].map(t => ({ t, done: false })), until: Date.now() + 7 * 864e5 }; save();
-  sysWin({ title: '[Переоценка ранга]', text: `Испытание на ${rankName(n.id)}-ранг начато.\nСрок: 7 дней.\n\n` + RANK_TRIALS[n.id].map(x => '• ' + x).join('\n'), align: 'left' });
-  render();
-}
-async function reassessCheck(i) {
-  const r = S.reassess; if (!r) return;
-  r.items[i].done = !r.items[i].done; AU.click(); save();
-  if (r.items.every(x => x.done)) {
-    S.reassess = null; S.rank = r.rank; S.points += 5; S.inv.box += 2; save();
-    await sysWin({ title: '[Переоценка ранга]', text: 'Оценка ранга...\nАнализ данных Игрока...', voice: false, buttons: [{ t: 'Продолжить' }] });
-    fxRankUp(r.rank);
-    setTimeout(() => sysWin({ title: '[Ранг повышен]', color: 'gold', text: `Новый ранг: ${rankName(r.rank)}.\nНаграды: +5 очков, Случайный бокс ×2.` }), 2800);
-  }
-  render();
-}
-
-/* ---------- класс ---------- */
-function startJob() { S.job = { state: 'active', start: dkey(), days: {} }; save(); toast('Квест смены класса начат'); render(); }
-function checkJob(atRollover) {
-  const j = S.job; if (!j || j.state !== 'active') return;
-  const y = addDays(dkey(), -1);
-  if (atRollover && y >= j.start) {
-    const dd = j.days[y] || {};
-    if (!(dd.daily && dd.focus)) { j.state = 'failed'; save(); setTimeout(() => sysWin({ title: '[Квест смены класса]', color: 'red', text: 'Испытание провалено.\nКвест можно начать заново на экране Статус.' }), 1000); return; }
-  }
-  let ok = 0; for (let i = 0; i < 7; i++) { const d = addDays(j.start, i); if (j.days[d]?.daily && j.days[d]?.focus) ok++; }
-  if (ok >= 7) {
-    j.state = 'done'; S.cls = 'Некромант'; unlockTitle('necro'); save();
-    fxRankUp('B');
-    setTimeout(() => sysWin({ title: '[Смена класса завершена]', color: 'purple', text: 'Класс изменён.\nКласс: Некромант.\nВы получили власть над тенями.' }), 2800);
-  }
-}
-
-/* ---------- привычки → тени ---------- */
-function shadowRank(st) { let r = null; SHADOW_RANKS.forEach(x => { if (st >= x.d) r = x.n; }); return r; }
-async function doHabit(id) {
-  const h = S.habits.find(x => x.id === id); if (!h) return;
-  const k = dkey(); if (h.lastDone === k) return toast('Уже отмечено сегодня');
-  const y = addDays(k, -1);
-  h.streak = (h.lastDone === y || h.shadow) ? h.streak + 1 : 1; h.lastDone = k; h.best = Math.max(h.best || 0, h.streak);
-  h.days = h.days || {}; h.days[k] = 1;
-  if (h.shadow) h.hp = Math.min(100, (h.hp ?? 100) + 15);
-  AU.complete(); vibe(15);
-  skillGain(h.skill || h.name, 2); gainXP(8);
-  if (STATS[h.stat] && h.streak % 10 === 0) { S.stats[h.stat]++; toast(`${STATS[h.stat].n} +1 за серию ${h.streak}`); }
-  const prevRank = h.rankN;
-  h.rankN = shadowRank(h.streak);
-  save();
-  if (h.streak >= 30 && !h.shadow) {
-    const ans = await sysWin({ title: '[SYSTEM]', color: 'purple', text: `Привычка «${h.name}» удерживается 30 дней.\nМожно извлечь тень.\nДайте тени имя.`, html: `<input class="field mt" id="shName" maxlength="20" placeholder="Имя тени">`,
-      buttons: [{ t: 'ARISE', cls: 'purple', fn: w => { const v = w.querySelector('#shName').value.trim(); if (!v) { toast('Введите имя'); return false; } h.sname = v; } }] });
-    h.shadow = true; h.hp = 100; h.rankN = shadowRank(h.streak); save();
-    await fxArise(h.sname);
-    sysWin({ title: '[Извлечение тени]', color: 'purple', text: `Тень «${h.sname}» присоединилась к армии.\nРанг: ${h.rankN}.` });
-    afterLevel();
-  } else if (h.shadow && prevRank !== h.rankN) {
-    sysWin({ title: '[SYSTEM]', color: 'purple', text: `Тень «${h.sname}» повышена.\nРанг: ${h.rankN}.` });
-  }
-  render();
-}
-
-/* ---------- срочные квесты и красные врата ---------- */
-function maybeUrgent() {
-  const k = dkey(), h = new Date().getHours();
-  if (S.urgentDay === k || S.urgent || h < 9 || h >= 21) return;
-  S.urgentDay = k; save();
-  if (Math.random() > .45) return;
-  setTimeout(() => {
-    const [n, m, st] = pick(URGENT);
-    S.urgent = { n: `${n} за ${m} мин`, until: Date.now() + m * 60e3, stat: st }; save();
-    AU.siren(1.5); vibe([200, 100, 200]);
-    sysWin({ title: '[Срочный квест]', color: 'red', text: `${S.urgent.n}.\nНаграда: опыт и золото.\nОтказ невозможен.`, buttons: [{ t: 'Начать', cls: 'red', fn: () => { go('quests'); } }] });
-    render();
-  }, rnd(8, 60) * 1000);
-}
-function urgentDone() {
-  const u = S.urgent; if (!u) return;
-  S.urgent = null;
-  if (Date.now() <= u.until) {
-    S.gold += 40; if (STATS[u.stat]) skillGain('Реакция', 3); save(); gainXP(30);
-    sysWin({ title: '[Срочный квест выполнен]', sound: 'complete', text: 'Награда: опыт +30, золото +40.' });
-  } else {
-    damage(maxHp() * .1);
-    sysWin({ title: '[Срочный квест провален]', color: 'red', text: 'Время вышло. HP −10%.' });
-  }
-  save(); render();
-}
-function maybeRedGate() {
-  const k = dkey();
-  if (S.redGate || S.redDay === k) return;
-  S.redDay = k; save();
-  if (Math.random() > .14) return;
-  const [n, m] = pick(RED_GATES);
-  S.redGate = { n, mins: m, state: 'appeared', appeared: Date.now() }; save();
-  setTimeout(() => {
-    FX.flash('rgba(255,30,50,.5)'); AU.siren(2);
-    sysWin({ title: '[GATE]', color: 'red', text: `Обнаружены Красные врата.\nИспытание: ${n}.\nВремя: ${m} мин.\nПосле входа выйти нельзя.\nНаграда: большая.`, buttons: [{ t: 'Позже', cls: 'ghost' }, { t: 'Войти', cls: 'red', fn: () => enterRed() }] });
-  }, 2500);
-}
-function enterRed() {
-  const r = S.redGate; if (!r) return;
-  r.state = 'inside'; r.until = Date.now() + r.mins * 60e3; save(); showRedLock();
-}
-function showRedLock() {
-  const r = S.redGate; if (!r || r.state !== 'inside' || $('#redlock')) return;
-  const d = document.createElement('div'); d.id = 'redlock'; d.className = 'fs'; d.style.background = 'radial-gradient(circle at 50% 30%,rgba(120,0,15,.85),rgba(10,0,2,.98))';
-  d.innerHTML = `<div class="win red open-anim" style="width:100%;max-width:420px"><div class="wtitle">[КРАСНЫЕ ВРАТА]</div>
-    <p class="center">${esc(r.n)}</p><div class="timerBig t-red" id="redT"></div>
-    <p class="sub center">Врата закрыты. Выйти нельзя, пока испытание не пройдено или время не истечёт.</p>
-    <button class="btn red full mt" id="redOk">Испытание пройдено</button></div>`;
-  document.body.appendChild(d); BG.tint = [255, 59, 78]; musicFor('battle');
-  const iv = setInterval(() => {
-    const left = r.until - Date.now(); const el = $('#redT'); if (el) el.textContent = fmtTime(left);
-    if (left <= 0) { clearInterval(iv); finishRed(false); }
-  }, 500);
-  d.querySelector('#redOk').onclick = () => { clearInterval(iv); finishRed(true); };
-}
-function finishRed(ok) {
-  $('#redlock')?.remove(); BG.tint = [79, 195, 255];
-  const r = S.redGate; S.redGate = null;
-  if (ok) {
-    S.redCleared++; S.gold += 500; S.inv.box += 2; S.points += 3; save(); gainXP(400);
-    FX.burst('#ff3b4e', 150); FX.burst('#ffcf4a', 80);
-    sysWin({ title: '[Красные врата закрыты]', color: 'gold', sound: 'boss', text: 'Босс повержен.\nНаграды: опыт +400, золото +500, +3 очка, Случайный бокс ×2.' });
-    hidden('red'); checkTitles();
-  } else {
-    damage(maxHp() * .5);
-    sysWin({ title: '[Рейд провален]', color: 'red', text: 'Время в Красных вратах истекло.\nHP −50%.' });
-  }
-  musicFor(null); save(); render();
-}
-
-/* ---------- уведомления ---------- */
-let swReg = null;
-function notify(title, body) {
-  if (!S.settings.notif || !('Notification' in window) || Notification.permission !== 'granted') return;
-  try { if (swReg) swReg.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [200, 100, 200], tag: 'system' }); else new Notification(title, { body }); } catch (e) {}
-}
+/* ---------- окна-напоминания (показываются, пока приложение открыто или при открытии) ---------- */
 function hm(s) { const [h, m] = s.split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0); return d.getTime(); }
-function checkSchedule(onOpen) {
+function checkSchedule() {
   ensureDaily();
   const k = dkey(), now = Date.now(), T = S.settings.times;
   const slots = [
-    ['morning', T.morning, '[SYSTEM] Ежедневный квест прибыл', 'Подготовка к тому, чтобы стать сильным.'],
-    ['warn1', T.warn1, '[SYSTEM] Осталось 3 часа', 'Ежедневный квест не выполнен.'],
-    ['warn2', T.warn2, '[SYSTEM] ВНИМАНИЕ', 'Невыполнение ежедневного квеста повлечёт за собой наказание.'],
+    ['morning', T.morning, '[Ежедневный квест прибыл]', 'Подготовка к тому, чтобы стать сильным.'],
+    ['warn1', T.warn1, '[Осталось 3 часа]', 'Ежедневный квест не выполнен.'],
+    ['warn2', T.warn2, '[ВНИМАНИЕ]', 'Невыполнение ежедневного квеста повлечёт за собой наказание.'],
   ];
   let show = null;
   for (const [id, t, ti, b] of slots) {
@@ -1139,39 +741,26 @@ function checkSchedule(onOpen) {
     S.notified[k + id] = 1;
     if (id !== 'morning' && S.daily.done) continue;
     show = [id, ti, b];
-    if (!onOpen) notify(ti, b);
   }
-  if (show) {
-    save();
-    const [id, ti, b] = show;
-    sysWin({ title: ti.replace('[SYSTEM] ', '[') + (ti.includes('[SYSTEM] ') ? ']' : ''), color: id === 'morning' ? '' : 'red', text: b, buttons: [{ t: 'К квесту', fn: () => go('quests') }] });
-  }
-  // чистка старых меток
-  if (Object.keys(S.notified).length > 60) S.notified = {};
+  for (const key of Object.keys(S.notified)) if (!key.startsWith(k)) delete S.notified[key];
+  save();
+  if (show) sysWin({ title: show[1], color: show[0] === 'morning' ? '' : 'red', text: show[2], buttons: [{ t: 'К квесту', fn: () => go('quests') }] });
 }
 </script>
 <script>
 /* =====================================================================
-   ЭКРАНЫ
+   ЭКРАНЫ: Статус, Квест, Прогресс, Настройки
    ===================================================================== */
 let cur = 'status', sub = {};
-const NAV = [
-  ['status', '◈', 'Статус'], ['quests', '‼', 'Квесты'], ['gates', '⛩', 'Врата'], ['dungeon', '⚔', 'Данж'], ['more', '☰', 'Ещё'],
-];
-const MORE = [
-  ['shadows', '👁', 'Армия теней'], ['shop', '💰', 'Магазин'], ['inv', '🎒', 'Инвентарь'], ['books', '📖', 'Книги'],
-  ['skills', '✦', 'Навыки и титулы'], ['stats', '📊', 'Статистика'], ['settings', '⚙', 'Настройки'],
-];
-function go(s) { cur = s; AU.click(); render(true); $('#screen').scrollTop = 0; }
-function refreshTop() {
-  $('#chipGold b').textContent = S.gold; $('#chipLv b').textContent = S.level;
+const NAV = [['status', '◈', 'Статус'], ['quests', '‼', 'Квест'], ['progress', '▤', 'Прогресс'], ['settings', '⚙', 'Настройки']];
+const SCREENS = {}, AFTER = {};
+function go(s) {
+  cur = s; AU.click(); render(true); $('#screen').scrollTop = 0;
+  if (S.settings.music && S.settings.musicMode === 'auto') musicFor(s === 'quests' ? 'battle' : 'calm');
 }
+function refreshTop() { $('#chipLv b').textContent = S.level; }
 function renderNav() {
-  const urgentBadge = (S.urgent || S.penalty.quest || !S.daily?.done) ? 1 : 0;
-  $('#nav').innerHTML = NAV.map(([id, ic, n]) => {
-    const on = id === cur || (id === 'more' && MORE.some(m => m[0] === cur));
-    return `<button class="${on ? 'on' : ''}" data-go="${id}"><span class="ic">${ic}</span>${n}${id === 'quests' && urgentBadge ? '<span class="badge">!</span>' : ''}</button>`;
-  }).join('');
+  $('#nav').innerHTML = NAV.map(([id, ic, n]) => `<button class="${id === cur ? 'on' : ''}" data-go="${id}"><span class="ic">${ic}</span>${n}</button>`).join('');
   $$('#nav button').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 function render(anim) {
@@ -1179,421 +768,88 @@ function render(anim) {
   const el = $('#screen');
   el.innerHTML = (SCREENS[cur] || SCREENS.status)();
   if (anim) $$('.win', el).forEach((w, i) => { w.classList.add('open-anim'); w.style.animationDelay = (i * 70) + 'ms'; });
-  bind(el);
+  $$('[data-act]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const [fn, ...a] = b.dataset.act.split(':'); ACT[fn]?.(...a); });
   AFTER[cur]?.();
-}
-// делегирование кликов: data-act="fn:arg"
-function bind(root) {
-  $$('[data-act]', root).forEach(b => b.onclick = e => { e.stopPropagation(); const [fn, ...a] = b.dataset.act.split(':'); ACT[fn]?.(...a); });
 }
 const bar = (cls, v, max) => `<div class="bar ${cls}"><i style="width:${clamp(v / max * 100, 0, 100)}%"></i></div>`;
 const win = (title, body, color = '') => `<div class="win ${color}">${title ? `<h2>${title}</h2>` : ''}${body}</div>`;
+const fmtN = v => Number.isInteger(+v) ? +v : (+v).toFixed(1);
 
 const ACT = {
-  go: s => go(s), stat: k => addStat(k), task: (id, d) => addTask(id, +d), rest, box: openBox, potion: usePotion, water: addWater,
-  sleep: () => { const v = $('#sleepIn').value; logSleep(v); },
-  pen: i => penaltyItem(+i), reas: startReassess, reasI: i => reassessCheck(+i), urgent: urgentDone,
-  job: () => startJob(), anime: () => { S.settings.animeMode = !S.settings.animeMode; S.daily = Object.assign(makeDaily(), { tasks: makeDaily().tasks.map(t => ({ ...t, count: S.daily.tasks.find(x => x.id === t.id)?.count || 0 })) }); save(); AU.whoosh(); render(); },
-  redEnter: () => enterRed(), redLater: () => {},
-  secret: () => { S.secretTaps = (S.secretTaps || 0) + 1; if (S.secretTaps >= 7) hidden('curious'); save(); },
-  tab: (g, v) => { sub[g] = v; AU.click(); render(); },
-  equip: id => { S.title = id; save(); AU.click(); render(); toast('Титул экипирован'); },
+  stat: k => addStat(k),
+  task: (id, d) => addTask(id, +d),
+  anime: () => {
+    S.settings.animeMode = !S.settings.animeMode;
+    const old = S.daily, nd = makeDaily();
+    nd.done = old.done;
+    nd.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; } });
+    S.daily = nd; save(); AU.whoosh(); render();
+  },
 };
 
 /* ---------------- СТАТУС ---------------- */
-const SCREENS = {};
 SCREENS.status = () => {
-  const r = rankObj(S.rank), n = nextRank();
-  const hpP = S.hp / maxHp();
-  let h = '';
-  if (S.penalty.quest) h += `<div class="banner" data-act="go:quests"><span>⚠</span><div class="grow">Штрафной квест активен. Опыт не начисляется.</div><span>›</span></div>`;
-  if (isDoubleDay()) h += `<div class="banner purple"><span>☠</span><div class="grow"><b>Секретное событие: Двойной данж</b><br>Весь опыт сегодня ×2</div></div>`;
-  if (S.redGate?.state === 'appeared') h += `<div class="banner" data-act="redEnter"><span>⛩</span><div class="grow"><b>Красные врата</b>: ${esc(S.redGate.n)}</div><span>Войти ›</span></div>`;
-  h += win('[STATUS]', `
+  const r = rankObj(S.rank), n = nextRank(), need = xpNeed(S.level);
+  let h = win('[STATUS]', `
     <div class="row" style="align-items:flex-start">
       <div class="grow statusHead">
-        <span class="k">ИМЯ</span><b data-act="secret">${esc(S.name)}</b>
-        <span class="k">КЛАСС</span><span>${esc(S.cls)}</span>
-        <span class="k">ТИТУЛ</span><span class="t-gold" data-act="go:skills">${esc(TITLES[S.title]?.n || 'Нет')}</span>
+        <span class="k">ИМЯ</span><b>${esc(S.name)}</b>
         <span class="k">РАНГ</span><span style="color:${r.c}">${rankName(S.rank)}-ранг</span>
+        <span class="k">СЕРИЯ</span><span>${S.streak} дн. подряд</span>
       </div>
-      <div class="center"><div class="k sub" style="letter-spacing:.2em">LEVEL</div><div class="levelBig">${S.level}</div></div>
+      <div class="center"><div class="sub" style="letter-spacing:.2em">LEVEL</div><div class="levelBig">${S.level}</div></div>
     </div>
-    <div class="kv mt"><span>EXP</span><b>${S.xp} / ${xpNeed(S.level)}</b></div>${bar('xp', S.xp, xpNeed(S.level))}
-    <div class="hr"></div>
-    <div class="kv"><span>HP</span><b class="${hpP < .3 ? 't-red' : ''}">${Math.round(S.hp)} / ${maxHp()}</b></div>${bar('hp', S.hp, maxHp())}
-    <div class="kv"><span>MP</span><b>${Math.round(S.mp)} / ${maxMp()}</b></div>${bar('mp', S.mp, maxMp())}
-    <div class="kv"><span>УСТАЛОСТЬ</span><b class="${S.fatigue >= 100 ? 't-red' : ''}">${Math.round(S.fatigue)}</b></div>${bar('fa', S.fatigue, 100)}
-    ${S.fatigue >= 70 ? `<button class="btn sm ghost full mt" data-act="rest">Отдых (−40 усталости)</button>` : ''}
+    <div class="kv mt"><span>EXP</span><b>${S.xp} / ${need}</b></div>${bar('xp', S.xp, need)}
+    <p class="sub mt">До следующего уровня: <b class="t-blue">${need - S.xp}</b> опыта</p>
+    <p class="sub">${n ? `Следующий ранг: <span style="color:${n.c}">${rankName(n.id)}</span> на ${n.lv} уровне` : 'Достигнут максимальный ранг'}</p>
   `);
   h += win('', `
-    <div class="row"><div class="grow" style="letter-spacing:.14em;font-size:12px" class="t-dim">ХАРАКТЕРИСТИКИ</div>
-    <div class="t-gold" style="font-size:13px;letter-spacing:.1em">Очки: <b class="mono">${S.points}</b></div></div>
+    <div class="row"><div class="grow t-dim" style="letter-spacing:.14em;font-size:12px">ХАРАКТЕРИСТИКИ</div>
+    <div class="t-gold" style="font-size:13px;letter-spacing:.1em">Свободные очки: <b class="mono">${S.points}</b></div></div>
     ${Object.entries(STATS).map(([k, s]) => `<div class="statline"><div class="nm"><b>${s.n}</b><small>${s.d}</small></div>
       <div class="val">${S.stats[k]}</div><button class="plus" data-act="stat:${k}" ${S.points ? '' : 'disabled'}>+</button></div>`).join('')}
   `);
-  // ранг
-  if (S.reassess) {
-    const ra = S.reassess;
-    h += win('[Переоценка ранга]', `<p class="sub center">Испытание на ${rankName(ra.rank)}-ранг · осталось ${Math.max(0, Math.ceil((ra.until - Date.now()) / 864e5))} дн.</p>
-      ${ra.items.map((x, i) => `<div class="qitem ${x.done ? 'done' : ''}" data-act="reasI:${i}"><span class="check">${x.done ? '✔' : ''}</span><div class="nm">${esc(x.t)}</div></div>`).join('')}`, 'gold');
-  } else if (n) {
-    h += win('', `<div class="row"><div class="rankBadge" style="color:${r.c}">${S.rank === 'NATIONAL' ? 'N' : S.rank}</div>
-      <div class="grow"><b style="letter-spacing:.12em">ПЕРЕОЦЕНКА РАНГА</b><div class="sub">Следующий: <span style="color:${n.c}">${rankName(n.id)}</span> · нужен уровень ${n.lv}</div></div>
-      <button class="btn sm ${S.level >= n.lv ? 'gold' : 'ghost'}" data-act="reas">${S.level >= n.lv ? 'Начать' : S.level + '/' + n.lv}</button></div>`);
-  }
-  // смена класса
-  if (S.job?.state === 'active') {
-    let ok = 0; for (let i = 0; i < 7; i++) { const d = addDays(S.job.start, i); if (S.job.days[d]?.daily && S.job.days[d]?.focus) ok++; }
-    const td = S.job.days[dkey()] || {};
-    h += win('[QUEST: Смена класса]', `<p class="sub center">День ${Math.min(7, daysBetween(S.job.start, dkey()) + 1)} из 7 · пройдено ${ok}/7</p>
-      <div class="qitem ${td.daily ? 'done' : ''}"><span class="check">${td.daily ? '✔' : ''}</span><div class="nm">Ежедневный квест</div></div>
-      <div class="qitem ${td.focus ? 'done' : ''}"><span class="check">${td.focus ? '✔' : ''}</span><div class="nm">Данж фокуса 50 минут</div></div>`, 'purple');
-  } else if (S.job && (S.job.state === 'offered' || S.job.state === 'failed')) {
-    h += `<button class="btn purple full mb" data-act="job">Начать квест смены класса</button>`;
-  }
-  h += `<div class="grid3">
-    <button class="btn sm ghost" data-act="go:inv">🎒 ${S.inv.potion + S.inv.key + S.inv.box}</button>
-    <button class="btn sm ghost" data-act="go:skills">✦ Навыки</button>
-    <button class="btn sm ghost" data-act="go:shadows">👁 ${shadowCount()}</button></div>`;
   return h;
 };
 
-/* ---------------- КВЕСТЫ ---------------- */
+/* ---------------- КВЕСТ ---------------- */
 SCREENS.quests = () => {
   ensureDaily();
-  const d = S.daily; let h = '';
-  if (S.penalty.quest) {
-    h += win('[Штрафной квест]', `<p class="sub center">Пока не выполнен — опыт не начисляется.</p>
-      ${S.penalty.zoneUntil > Date.now() ? `<p class="center t-red mono" id="zoneT">Зона наказания: ${fmtTime(S.penalty.zoneUntil - Date.now())}</p>` : ''}
-      ${S.penalty.quest.items.map((x, i) => `<div class="qitem ${x.done ? 'done' : ''}" data-act="pen:${i}"><span class="check">${x.done ? '✔' : ''}</span><div class="nm">${esc(x.t)}</div></div>`).join('')}`, 'red');
-  }
-  if (S.urgent) {
-    h += win('[Срочный квест]', `<p class="center">${esc(S.urgent.n)}</p><div class="timerBig t-red" id="urgT" style="font-size:44px">${fmtTime(S.urgent.until - Date.now())}</div>
-      <button class="btn red full" data-act="urgent">Выполнено</button>`, 'red');
-  }
-  const prot = S.protect[dkey()];
-  h += win('[Ежедневный квест: Подготовка к тому, чтобы стать сильным]', `
+  const d = S.daily;
+  return win('[Ежедневный квест: Подготовка к тому, чтобы стать сильным]', `
     ${d.anime ? '<p class="center t-gold" style="font-size:12px;letter-spacing:.2em">РЕЖИМ АНИМЕ</p>' : ''}
     <h3>ЦЕЛИ</h3>
     ${d.tasks.map(t => `<div class="qitem ${t.count >= t.target ? 'done' : ''}">
-      <div class="nm">${esc(t.name)}<small>${STATS[t.stat]?.n || ''}${t.skill ? ' · ' + esc(t.skill) : ''}</small></div>
+      <div class="nm">${esc(t.name)}<small>${STATS[t.stat]?.n || ''}</small></div>
       <button class="step" data-act="task:${t.id}:-${t.step}">−</button>
       <div class="cnt">[${fmtN(t.count)}/${fmtN(t.target)}]</div>
-      <button class="step" data-act="task:${t.id}:${t.step}">+</button></div>`).join('')}
+      <button class="step" data-act="task:${t.id}:${t.step}">+</button></div>`).join('') || '<p class="list-empty">Нет заданий. Добавьте их в Настройках.</p>'}
     <div class="kv mt"><span>ПРОГРЕСС</span><b>${Math.round(dailyProgress() * 100)}%</b></div>${bar('xp', dailyProgress(), 1)}
+    <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание, за весь квест +${questBonus()} опыта и +3 очка.</p>
     ${d.done ? '<p class="center mt" style="color:#6bffb0;letter-spacing:.2em">✔ QUEST COMPLETE</p>'
-      : prot ? '<p class="center mt t-gold">🧪 Сегодня день отдыха — наказания не будет</p>'
       : '<p class="warn">ВНИМАНИЕ: невыполнение ежедневного квеста повлечёт за собой наказание.</p>'}
-    ${!d.done && !prot && S.inv.potion ? `<button class="btn sm ghost full mt" data-act="potion">🧪 Использовать Зелье восстановления (${S.inv.potion})</button>` : ''}
     ${S.animeUnlocked ? `<div class="toggle mt" data-act="anime"><span>Режим аниме (100/100/100/10 км)</span><span class="sw ${S.settings.animeMode ? 'on' : ''}"></span></div>` : ''}
   `);
-  const sl = S.sleepLog?.[dkey()], wt = S.water?.[dkey()] || 0;
-  h += win('[Восстановление]', `
-    <div class="row"><div class="grow"><label class="lb" style="margin-top:0">Сон прошлой ночью, ч</label>
-      ${sl ? `<b class="mono">${sl} ч ✔</b>` : `<div class="row"><input class="field" id="sleepIn" type="number" inputmode="decimal" min="0" max="16" step="0.5" placeholder="7.5"><button class="btn sm" data-act="sleep">OK</button></div>`}</div></div>
-    <label class="lb">Вода: ${wt}/8 стаканов</label>
-    <div class="row"><div class="grow">${bar('mp', wt, 8)}</div><button class="btn sm" data-act="water">+💧</button></div>
-    <p class="sub mt">Мало сна (&lt;6 ч) — HP падает. 7+ часов — восстановление HP и усталости.</p>`);
-  // привычки быстрые отметки
-  if (S.habits.length) h += win('[Привычки]', S.habits.map(x => `<div class="qitem ${x.lastDone === dkey() ? 'done' : ''}"><div class="nm">${esc(x.name)}<small>серия ${x.streak} дн.${x.shadow ? ' · тень ' + esc(x.sname) : x.streak < 30 ? ' · до тени ' + (30 - x.streak) : ''}</small></div>
-    <button class="btn sm ${x.lastDone === dkey() ? 'ghost' : x.shadow ? 'purple' : ''}" data-act="habit:${x.id}">${x.lastDone === dkey() ? '✔' : 'Отметить'}</button></div>`).join(''), '');
-  return h;
-};
-const fmtN = v => Number.isInteger(v) ? v : (+v).toFixed(1);
-ACT.habit = id => doHabit(id);
-const AFTER = {};
-let screenTimer = null;
-AFTER.quests = () => {
-  clearInterval(screenTimer);
-  screenTimer = setInterval(() => {
-    if (cur !== 'quests') return clearInterval(screenTimer);
-    if (S.urgent && $('#urgT')) { const l = S.urgent.until - Date.now(); $('#urgT').textContent = fmtTime(l); if (l <= 0) urgentDone(); }
-    if ($('#zoneT')) $('#zoneT').textContent = 'Зона наказания: ' + fmtTime(S.penalty.zoneUntil - Date.now());
-  }, 1000);
 };
 
-/* ---------------- ВРАТА ---------------- */
-SCREENS.gates = () => {
-  let h = '';
-  if (S.redGate?.state === 'appeared') h += win('[КРАСНЫЕ ВРАТА]', `<p class="center">${esc(S.redGate.n)}</p><p class="sub center">Время: ${S.redGate.mins} мин · после входа выйти нельзя</p>
-    <button class="btn red full mt" data-act="redEnter">Войти</button>`, 'red');
-  const open = S.gates.filter(g => !g.done), done = S.gates.filter(g => g.done);
-  h += win('[GATE]', `<p class="sub center">Каждая большая цель — это Врата. Разбейте её на этапы.</p>
-    <label class="lb">Цель</label><input class="field" id="gName" maxlength="60" placeholder="Например: сдать экзамен по английскому">
-    <label class="lb">Ранг врат (сложность)</label>
-    <div class="grid3" id="gRank">${Object.keys(GATE_RANKS).map(k => `<button class="btn sm ${k === (sub.gr || 'E') ? '' : 'ghost'}" style="color:${GATE_RANKS[k].c}" data-act="gr:${k}">${k}</button>`).join('')}</div>
-    <label class="lb">Этапы (каждый с новой строки)</label><textarea class="field" id="gSteps" rows="3" placeholder="Выучить 500 слов&#10;Пройти 3 пробных теста"></textarea>
-    <label class="lb">Срок</label><input class="field" id="gDate" type="date">
-    <button class="btn full mt" data-act="gAdd">Открыть врата</button>`);
-  h += open.length ? open.map(g => gateCard(g)).join('') : '<p class="list-empty">Нет открытых врат</p>';
-  if (done.length) h += win('[Закрытые врата]', done.slice(-10).reverse().map(g => `<div class="qitem done"><span class="tag" style="color:${GATE_RANKS[g.rank].c}">${g.rank}</span><div class="nm">${esc(g.n)}</div></div>`).join(''));
-  return h;
-};
-function gateCard(g) {
-  const R = GATE_RANKS[g.rank], dn = g.steps.filter(s => s.d).length, tot = g.steps.length || 1;
-  const left = g.date ? daysBetween(dkey(), g.date) : null;
-  return `<div class="win"><div class="row"><div class="rankBadge" style="color:${R.c};min-width:36px;height:36px;font-size:18px">${g.rank}</div>
-    <div class="grow"><b>${esc(g.n)}</b><div class="sub">${left !== null ? (left >= 0 ? `осталось ${left} дн.` : '<span class="t-red">срок истёк</span>') : 'без срока'} · награда ${R.xp} EXP, ${R.gold} 💰</div></div></div>
-    <div class="mt">${bar('xp', dn, tot)}</div>
-    ${g.steps.map((s, i) => `<div class="qitem ${s.d ? 'done' : ''}" data-act="gStep:${g.id}:${i}"><span class="check">${s.d ? '✔' : ''}</span><div class="nm">${esc(s.t)}</div></div>`).join('')}
-    <div class="row mt"><button class="btn sm ghost" data-act="gDel:${g.id}">Удалить</button><div class="grow"></div><button class="btn sm gold" data-act="gClose:${g.id}" ${dn === g.steps.length ? '' : 'disabled'}>Закрыть врата</button></div></div>`;
-}
-Object.assign(ACT, {
-  gr: k => { sub.gr = k; const n = $('#gName').value, st = $('#gSteps').value, dt = $('#gDate').value; render(); $('#gName').value = n; $('#gSteps').value = st; $('#gDate').value = dt; },
-  gAdd: () => {
-    const n = $('#gName').value.trim(); if (!n) return toast('Назовите цель');
-    let steps = $('#gSteps').value.split('\n').map(s => s.trim()).filter(Boolean).map(t => ({ t, d: false }));
-    if (!steps.length) steps = [{ t: n, d: false }];
-    S.gates.push({ id: uid(), n, rank: sub.gr || 'E', steps, date: $('#gDate').value || '', created: dkey() }); save();
-    AU.whoosh(); FX.flash('rgba(79,195,255,.4)');
-    sysWin({ title: '[GATE]', text: `Врата ранга ${sub.gr || 'E'} открыты.\n«${n}»` }); render();
-  },
-  gStep: (id, i) => { const g = S.gates.find(x => x.id === id); g.steps[i].d = !g.steps[i].d; if (g.steps[i].d) { AU.complete(); gainXP(Math.round(GATE_RANKS[g.rank].xp / g.steps.length / 3)); } save(); render(); },
-  gDel: async id => { const r = await sysWin({ title: '[SYSTEM]', color: 'red', text: 'Удалить врата?', voice: false, buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Удалить', cls: 'red', v: 1 }] }); if (r) { S.gates = S.gates.filter(x => x.id !== id); save(); render(); } },
-  gClose: id => {
-    const g = S.gates.find(x => x.id === id); const R = GATE_RANKS[g.rank];
-    g.done = true; g.doneAt = dkey(); S.gatesCleared++; S.gold += R.gold; if ('BAS'.includes(g.rank)) S.inv.box++; save();
-    FX.burst(R.c, 140); AU.boss(); gainXP(R.xp);
-    sysWin({ title: '[Врата закрыты]', color: 'gold', sound: 'boss', text: `Босс повержен.\n«${g.n}»\nНаграды: ${R.xp} EXP, ${R.gold} золота${'BAS'.includes(g.rank) ? ', Случайный бокс' : ''}.` });
-    checkTitles(); render();
-  },
-});
-
-/* ---------------- ДАНЖ ---------------- */
-const GYM_DAYS = [0, 2, 4]; // вс, вт, чт
-SCREENS.dungeon = () => {
-  const t = sub.dg || 'focus';
-  let h = `<div class="tabs"><button class="${t === 'focus' ? 'on' : ''}" data-act="tab:dg:focus">Мгновенный</button><button class="${t === 'gym' ? 'on' : ''}" data-act="tab:dg:gym">Зал</button><button class="${t === 'boss' ? 'on' : ''}" data-act="tab:dg:boss">Босс недели</button></div>`;
-  if (t === 'focus') {
-    const f = S.focusRun;
-    if (f) {
-      h += win('[INSTANT DUNGEON]', `<p class="center sub">Рейд: ${f.min} минут фокуса</p><div class="timerBig" id="focT">${fmtTime(f.end - Date.now())}</div>
-        <div class="mb">${bar('mp', f.min * 60e3 - (f.end - Date.now()), f.min * 60e3)}</div>
-        <p class="warn">Не покидайте приложение. Выход из данжа = «Рейд провален».</p>
-        <button class="btn ghost full mt" data-act="fAbort">Сдаться</button>`);
-    } else {
-      h += win('[INSTANT DUNGEON]', `<p class="sub center">Таймер фокуса для учёбы. Вход: 🗝️ Ключ ×1 и 10 MP.<br>Есть ключей: <b>${S.inv.key}</b> · MP: <b>${Math.round(S.mp)}</b></p>
-        <div class="grid2 mt"><button class="btn" data-act="fStart:25">25 мин</button><button class="btn" data-act="fStart:50">50 мин</button></div>
-        <label class="lb">Тема рейда</label><select class="field" id="fSkill">${['Концентрация', 'Английский', 'Программирование', 'Математика', 'Чтение', 'Медитация'].map(x => `<option>${x}</option>`).join('')}</select>`);
-      const last = S.dungeons.slice(-6).reverse();
-      if (last.length) h += win('[Журнал рейдов]', last.map(x => `<div class="qitem ${x.ok ? 'done' : ''}"><div class="nm">${x.d} · ${esc(x.s || '')}<small>${x.min} мин</small></div><div class="cnt ${x.ok ? '' : 't-red'}">${x.ok ? 'CLEAR' : 'FAIL'}</div></div>`).join(''));
-    }
-  } else if (t === 'gym') {
-    const today = new Date().getDay(), open = GYM_DAYS.includes(today);
-    const exs = Object.keys(S.gym.pr);
-    h += win('[DUNGEON: Зал]', open
-      ? `<p class="sub center">Данж открыт (вт, чт, вс). Запишите подходы.</p>
-        <label class="lb">Упражнение</label><input class="field" id="gyEx" list="gyList" placeholder="Жим лёжа"><datalist id="gyList">${exs.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
-        <div class="grid3"><div><label class="lb">Подходы</label><input class="field" id="gyS" type="number" inputmode="numeric" value="3"></div>
-        <div><label class="lb">Повторы</label><input class="field" id="gyR" type="number" inputmode="numeric" value="10"></div>
-        <div><label class="lb">Вес, кг</label><input class="field" id="gyW" type="number" inputmode="decimal" placeholder="0"></div></div>
-        <button class="btn full mt" data-act="gyAdd">Записать</button>`
-      : `<p class="center t-dim">Данж закрыт.</p><p class="sub center">Открывается по вторникам, четвергам и воскресеньям.</p>`);
-    const todayLog = S.gym.log.filter(l => l.d === dkey());
-    if (todayLog.length) h += win('[Сегодня]', todayLog.map(l => `<div class="qitem"><div class="nm">${esc(l.ex)}<small>${l.s}×${l.r}</small></div><div class="cnt">${l.w} кг</div></div>`).join(''));
-    if (exs.length) h += win('[Рекорды]', exs.map(e => `<div class="qitem"><div class="nm">${esc(e)}</div><div class="cnt t-gold">${S.gym.pr[e].w} кг × ${S.gym.pr[e].r}</div></div>`).join(''), 'gold');
-  } else {
-    const wk = weekKey(), b = S.boss?.wk === wk ? S.boss : null;
-    h += win('[Босс недели]', b
-      ? `<p class="center" style="font-size:18px">${esc(b.n)}</p><p class="sub center">До конца недели: ${7 - daysBetween(wk, dkey())} дн.</p>
-         ${b.done ? '<p class="center t-gold mt" style="letter-spacing:.2em">БОСС ПОВЕРЖЕН</p>' : `<button class="btn gold full mt" data-act="bossDone">Босс повержен</button>`}`
-      : `<p class="sub center">Одна большая цель на неделю: экзамен, рекорд, прочитанная книга.</p>
-         <input class="field mt" id="bossIn" maxlength="60" placeholder="Цель недели"><button class="btn full mt" data-act="bossSet">Призвать босса</button>`, 'red');
-  }
-  return h;
-};
-AFTER.dungeon = () => {
-  clearInterval(screenTimer);
-  if (S.focusRun) screenTimer = setInterval(() => {
-    const f = S.focusRun; if (!f) return clearInterval(screenTimer);
-    const l = f.end - Date.now(); const el = $('#focT'); if (el) el.textContent = fmtTime(l);
-    if (l <= 0) { clearInterval(screenTimer); finishFocus(true); }
-  }, 500);
-};
-function finishFocus(ok, why) {
-  const f = S.focusRun; if (!f) return; S.focusRun = null;
-  S.dungeons.push({ d: dkey(), min: f.min, ok, s: f.s }); if (S.dungeons.length > 300) S.dungeons.shift();
-  musicFor(null);
-  if (ok) {
-    S.dungeonCount++; S.gold += f.min * 2;
-    const t = S.daily.tasks.find(x => x.kind === 'study'); save();
-    skillGain(f.s, f.min / 5); gainXP(f.min * 2);
-    if (f.min >= 50 && S.job?.state === 'active') { S.job.days[dkey()] = { ...(S.job.days[dkey()] || {}), focus: true }; checkJob(); }
-    if (S.dungeons.filter(x => x.d === dkey() && x.ok).length >= 3) hidden('triple');
-    FX.burst('#5ff4ff', 120); FX.flash('rgba(79,195,255,.5)'); AU.boss();
-    sysWin({ title: '[DUNGEON CLEAR]', color: 'gold', sound: 'boss', text: `Босс повержен.\nНаграды: ${f.min * 2} EXP, ${f.min * 2} золота.`, buttons: [{ t: 'OK', fn: () => { if (t) addTask(t.id, f.min); } }] });
-    checkTitles();
-  } else {
-    AU.error(); FX.flash('rgba(255,30,50,.6)'); vibe([300, 100, 300]);
-    sysWin({ title: '[Рейд провален]', color: 'red', text: why || 'Игрок покинул данж.\nРейд провален.' });
-  }
-  save(); if (cur === 'dungeon') render();
-}
-Object.assign(ACT, {
-  fStart: m => {
-    m = +m;
-    if (S.inv.key <= 0) return sysWin({ title: '[SYSTEM]', color: 'red', text: 'Нет Ключа от данжа.\nКлючи выдаются за ежедневный квест, боксы и в магазине.' });
-    if (S.mp < 10) return sysWin({ title: '[SYSTEM]', color: 'red', text: 'Недостаточно MP.\nТребуется 10 MP.' });
-    S.inv.key--; S.mp -= 10;
-    S.focusRun = { min: m, end: Date.now() + m * 60e3, s: $('#fSkill').value }; save();
-    AU.whoosh(); FX.flash('rgba(79,195,255,.5)'); musicFor('calm');
-    sysWin({ title: '[INSTANT DUNGEON]', text: 'Вы вошли в данж.\nНе покидайте его до победы над боссом.', buttons: [{ t: 'В бой' }] });
-    render();
-  },
-  fAbort: async () => { const r = await sysWin({ title: '[SYSTEM]', color: 'red', text: 'Покинуть данж? Рейд будет провален.', voice: false, buttons: [{ t: 'Остаться', v: 0 }, { t: 'Выйти', cls: 'red', v: 1 }] }); if (r) finishFocus(false, 'Игрок сдался.\nРейд провален.'); },
-  gyAdd: () => {
-    const ex = $('#gyEx').value.trim(), s = +$('#gyS').value || 1, r = +$('#gyR').value || 1, w = +$('#gyW').value || 0;
-    if (!ex) return toast('Введите упражнение');
-    if (S.fatigue >= 100) return sysWin({ title: '[ВНИМАНИЕ]', color: 'red', text: 'Усталость: 100. Требуется отдых.' });
-    S.gym.log.push({ d: dkey(), ex, s, r, w });
-    const pr = S.gym.pr[ex]; let rec = false;
-    if (pr && (w > pr.w || (w === pr.w && r > pr.r))) rec = true;
-    if (!pr || rec) S.gym.pr[ex] = { w, r };
-    S.fatigue = clamp(S.fatigue + s * 4, 0, 100); musicFor('battle');
-    save(); skillGain('Тяжёлая атлетика', s); gainXP(s * 5 + (rec ? 50 : 0));
-    AU.click();
-    if (rec) { FX.burst('#ffcf4a', 100); sysWin({ title: '[Рекорд побит]', color: 'gold', sound: 'complete', text: `${ex}: ${w} кг × ${r}.\nБонус: +50 EXP.` }); }
-    render();
-  },
-  bossSet: () => { const n = $('#bossIn').value.trim(); if (!n) return; S.boss = { wk: weekKey(), n, done: false }; save(); AU.boss(); FX.flash('rgba(255,30,50,.4)'); sysWin({ title: '[Босс недели]', color: 'red', text: `Босс призван:\n«${n}»` }); render(); },
-  bossDone: () => { S.boss.done = true; S.gold += 300; S.inv.box++; save(); FX.burst('#ff3b4e', 140); FX.shake(); gainXP(300); sysWin({ title: '[Босс повержен]', color: 'gold', sound: 'boss', text: 'Награды: 300 EXP, 300 золота, Случайный бокс.' }); render(); },
-});
-// провал рейда при уходе из приложения
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (S?.focusRun) S.focusRun.hiddenAt = Date.now(), save(); }
-  else {
-    if (S?.focusRun?.hiddenAt) {
-      const away = Date.now() - S.focusRun.hiddenAt; delete S.focusRun.hiddenAt;
-      if (away > 4000 && Date.now() < S.focusRun.end) finishFocus(false);
-      else if (Date.now() >= S.focusRun.end) finishFocus(true);
-    }
-    if (S?.awakened) { rollover(); checkSchedule(true); render(); }
-  }
-});
-
-/* ---------------- ЕЩЁ ---------------- */
-SCREENS.more = () => win('[MENU]', `<div class="more-grid">${MORE.map(([id, ic, n]) => `<button data-act="go:${id}"><span>${ic}</span>${n}</button>`).join('')}</div>`);
-</script>
-<script>
-/* ---------------- АРМИЯ ТЕНЕЙ ---------------- */
-SCREENS.shadows = () => {
-  const sh = S.habits.filter(h => h.shadow), hb = S.habits.filter(h => !h.shadow);
-  let h = win('[Армия теней]', sh.length ? sh.map(x => `<div class="shadowCard">
-      <div class="row"><span><i class="eyesm"></i><i class="eyesm"></i></span><div class="grow"><b style="letter-spacing:.12em">${esc(x.sname)}</b>
-      <div class="sub">${esc(x.rankN || 'Солдат')} · из привычки «${esc(x.name)}» · серия ${x.streak}</div></div>
-      <button class="btn sm purple" data-act="habit:${x.id}" ${x.lastDone === dkey() ? 'disabled' : ''}>${x.lastDone === dkey() ? '✔' : 'Отметить'}</button></div>
-      <div class="kv"><span class="sub">Сила тени</span><b>${x.hp ?? 100}%</b></div>${bar('pu', x.hp ?? 100, 100)}
-      <div class="sub mt">След. ранг: ${(SHADOW_RANKS.find(r => r.d > x.streak) || { n: '—', d: x.streak }).n} (${(SHADOW_RANKS.find(r => r.d > x.streak)?.d || x.streak)} дн.)</div></div>`).join('')
-    : `<p class="list-empty">Армия пуста.<br>Удерживайте привычку 30 дней подряд, чтобы извлечь тень.</p>`, 'purple');
-  h += win('[Привычки]', `
-    ${hb.map(x => `<div class="qitem ${x.lastDone === dkey() ? 'done' : ''}"><div class="nm">${esc(x.name)}<small>${STATS[x.stat]?.n || ''} · серия ${x.streak}/30</small>${bar('pu', x.streak, 30)}</div>
-      <button class="btn sm ${x.lastDone === dkey() ? 'ghost' : ''}" data-act="habit:${x.id}">${x.lastDone === dkey() ? '✔' : 'Отметить'}</button>
-      <button class="step" data-act="hDel:${x.id}">×</button></div>`).join('') || '<p class="list-empty">Нет привычек</p>'}
-    <label class="lb">Новая привычка</label><input class="field" id="hN" maxlength="40" placeholder="Например: без телефона до 10:00">
-    <label class="lb">Характеристика</label><select class="field" id="hS">${Object.entries(STATS).map(([k, s]) => `<option value="${k}">${s.n}</option>`).join('')}</select>
-    <button class="btn full mt" data-act="hAdd">Добавить</button>
-    <p class="sub mt">Ранги теней: ${SHADOW_RANKS.map(r => `${r.n} (${r.d})`).join(' · ')}.<br>Пропуск дня ослабляет тень на 34%. При 0% тень исчезает.</p>`);
-  return h;
-};
-Object.assign(ACT, {
-  hAdd: () => { const n = $('#hN').value.trim(); if (!n) return; S.habits.push({ id: uid(), name: n, stat: $('#hS').value, streak: 0, best: 0, lastDone: '', shadow: false }); save(); AU.click(); render(); },
-  hDel: async id => { const r = await sysWin({ title: '[SYSTEM]', color: 'red', text: 'Удалить привычку?', voice: false, buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Удалить', cls: 'red', v: 1 }] }); if (r) { S.habits = S.habits.filter(x => x.id !== id); save(); render(); } },
-});
-
-/* ---------------- МАГАЗИН ---------------- */
-const shopSlots = () => 3 + Math.floor(S.level / 5);
-SCREENS.shop = () => {
-  const slots = shopSlots();
-  const list = S.shop.slice(0, slots);
-  let h = win('[SHOP]', `<p class="sub center">Золото: <b class="t-gold mono">${S.gold}</b> · слотов: ${slots} (растёт с уровнем)</p>
-    <h3>Предметы Системы</h3>
-    ${Object.entries(SPECIAL).map(([k, it]) => `<div class="qitem"><div class="nm">${it.ic} ${it.n}<small>${it.d}</small></div><button class="btn sm gold" data-act="buyS:${k}">${it.price} 💰</button></div>`).join('')}
-    <h3>Награды из реальной жизни</h3>
-    ${list.map(it => `<div class="qitem"><div class="nm">${esc(it.ic || '🎁')} ${esc(it.n)}<small>${it.lv > S.level ? 'с ' + it.lv + ' ур.' : ''}</small></div>
-      <button class="btn sm ${it.lv > S.level ? 'ghost' : 'gold'}" data-act="buy:${it.id}" ${it.lv > S.level ? 'disabled' : ''}>${it.p} 💰</button><button class="step" data-act="sDel:${it.id}">×</button></div>`).join('')}
-    ${S.shop.length > slots ? `<p class="sub center mt">Ещё ${S.shop.length - slots} товаров откроются с ростом уровня</p>` : ''}`, 'gold');
-  h += win('[Добавить награду]', `<div class="row"><input class="field" id="shI" style="width:60px;flex:none" maxlength="2" value="🎁"><input class="field grow" id="shN" maxlength="40" placeholder="30 минут игр"></div>
-    <div class="grid2"><div><label class="lb">Цена</label><input class="field" id="shP" type="number" inputmode="numeric" value="150"></div><div><label class="lb">С уровня</label><input class="field" id="shL" type="number" inputmode="numeric" value="1"></div></div>
-    <button class="btn full mt" data-act="sAdd">Добавить</button>`);
-  if (S.bought.length) h += win('[Купленные награды]', S.bought.slice(-8).reverse().map(b => `<div class="qitem ${b.used ? 'done' : ''}"><div class="nm">${esc(b.n)}<small>${b.d}</small></div>${b.used ? '<div class="cnt">✔</div>' : `<button class="btn sm" data-act="useR:${b.id}">Использовать</button>`}</div>`).join(''));
-  return h;
-};
-Object.assign(ACT, {
-  buyS: k => { const it = SPECIAL[k]; if (S.gold < it.price) { AU.error(); return toast('Недостаточно золота'); } S.gold -= it.price; S.inv[k]++; save(); AU.complete(); toast(`Куплено: ${it.n}`); render(); },
-  buy: async id => {
-    const it = S.shop.find(x => x.id === id); if (S.gold < it.p) { AU.error(); return toast('Недостаточно золота'); }
-    S.gold -= it.p; S.bought.push({ id: uid(), n: it.n, d: dkey(), used: false }); save(); FX.burst('#ffcf4a', 60);
-    sysWin({ title: '[SHOP]', color: 'gold', sound: 'complete', text: `Покупка: «${it.n}».\nНаграда заслужена. Наслаждайтесь.` }); render();
-  },
-  useR: id => { const b = S.bought.find(x => x.id === id); b.used = true; save(); AU.click(); render(); },
-  sAdd: () => { const n = $('#shN').value.trim(); if (!n) return; S.shop.push({ id: uid(), n, ic: $('#shI').value || '🎁', p: Math.max(1, +$('#shP').value || 100), lv: Math.max(1, +$('#shL').value || 1) }); S.shop.sort((a, b) => a.lv - b.lv); save(); AU.click(); render(); },
-  sDel: id => { S.shop = S.shop.filter(x => x.id !== id); save(); render(); },
-});
-
-/* ---------------- ИНВЕНТАРЬ ---------------- */
-SCREENS.inv = () => win('[INVENTORY]', Object.entries(SPECIAL).map(([k, it]) => `<div class="qitem"><div class="nm">${it.ic} ${it.n} <b class="mono">×${S.inv[k]}</b><small>${it.d}</small></div>
-  ${k === 'potion' ? `<button class="btn sm" data-act="potion" ${S.inv.potion ? '' : 'disabled'}>Выпить</button>` : k === 'box' ? `<button class="btn sm gold" data-act="box" ${S.inv.box ? '' : 'disabled'}>Открыть</button>` : `<button class="btn sm ghost" data-act="go:dungeon">В данж</button>`}</div>`).join('')
-  + `<p class="sub mt">Золото: <b class="t-gold">${S.gold}</b></p>`);
-
-/* ---------------- КНИГИ ---------------- */
-SCREENS.books = () => {
-  const act = S.books.filter(b => !b.done), dn = S.books.filter(b => b.done);
-  let h = win('[Библиотека]', `<p class="sub center">Всего прочитано страниц: <b class="mono">${S.pagesTotal}</b></p>
-    ${act.map(b => `<div class="card"><div class="row"><div class="grow"><b>${esc(b.t)}</b><div class="sub">${esc(b.a || '')} · ${b.r}/${b.p} стр.</div></div><button class="step" data-act="bDel:${b.id}">×</button></div>
-      <div class="mt">${bar('xp', b.r, b.p)}</div>
-      <div class="row mt"><input class="field" id="bp_${b.id}" type="number" inputmode="numeric" placeholder="Прочитано страниц"><button class="btn sm" data-act="bRead:${b.id}">+ стр.</button></div></div>`).join('') || '<p class="list-empty">Нет книг в процессе</p>'}`);
-  h += win('[Добавить книгу]', `<input class="field" id="bT" maxlength="60" placeholder="Название"><input class="field mt" id="bA" maxlength="40" placeholder="Автор">
-    <input class="field mt" id="bP" type="number" inputmode="numeric" placeholder="Страниц всего"><button class="btn full mt" data-act="bAdd">Добавить</button>`);
-  if (dn.length) h += win('[Прочитано]', dn.map(b => `<div class="qitem done"><div class="nm">📕 ${esc(b.t)}<small>${esc(b.a || '')} · ${b.p} стр. · ${b.doneAt}</small></div></div>`).join(''), 'gold');
-  return h;
-};
-Object.assign(ACT, {
-  bAdd: () => { const t = $('#bT').value.trim(), p = +$('#bP').value; if (!t || !p) return toast('Название и число страниц'); S.books.push({ id: uid(), t, a: $('#bA').value.trim(), p, r: 0, done: false }); save(); AU.click(); render(); },
-  bDel: id => { S.books = S.books.filter(b => b.id !== id); save(); render(); },
-  bRead: id => {
-    const b = S.books.find(x => x.id === id), n = Math.max(0, Math.min(+$('#bp_' + id).value || 0, b.p - b.r)); if (!n) return;
-    b.r += n; S.pagesTotal += n; save();
-    const t = S.daily.tasks.find(x => x.kind === 'pages');
-    if (t) addTask(t.id, n); else { skillGain('Скорочтение', Math.ceil(n / 5)); gainXP(Math.ceil(n / 2)); }
-    if (b.r >= b.p) { b.done = true; b.doneAt = dkey(); S.gold += 150; save(); gainXP(150); FX.burst('#ffcf4a', 100); sysWin({ title: '[Книга прочитана]', color: 'gold', sound: 'complete', text: `«${b.t}»\nНаграды: 150 EXP, 150 золота.` }); hidden('reader'); }
-    checkTitles(); render();
-  },
-});
-
-/* ---------------- НАВЫКИ И ТИТУЛЫ ---------------- */
-SCREENS.skills = () => {
-  const sk = Object.entries(S.skills).sort((a, b) => b[1].lv - a[1].lv || b[1].xp - a[1].xp);
-  let h = win('[SKILLS]', sk.length ? sk.map(([n, s]) => `<div class="qitem"><div class="nm">${esc(n)} <b class="t-blue">Lv.${s.lv}</b>${bar('xp', s.xp, s.lv * 40)}</div></div>`).join('') : '<p class="list-empty">Навыки растут от практики. Выполняйте задания.</p>');
-  h += win('[Титулы]', Object.entries(TITLES).map(([id, t]) => {
-    const has = S.titles.includes(id);
-    return `<div class="qitem ${has ? '' : 'done'}"><div class="nm">${has ? '' : '🔒 '}${esc(t.n)}<small>${has ? t.b : t.d}</small></div>
-      ${has ? (S.title === id ? '<span class="tag t-gold">ЭКИП.</span>' : `<button class="btn sm gold" data-act="equip:${id}">Надеть</button>`) : ''}</div>`;
-  }).join(''), 'gold');
-  h += win('[Скрытые квесты]', `<p class="sub center">Открыто: ${S.hidden.length}/${Object.keys(HIDDEN).length}</p>` + Object.entries(HIDDEN).map(([id, q]) => S.hidden.includes(id) ? `<div class="qitem"><div class="nm t-purple">◆ ${q.n}<small>${q.d}</small></div></div>` : `<div class="qitem done"><div class="nm">◇ ???<small>Условие скрыто</small></div></div>`).join(''), 'purple');
-  return h;
-};
-
-/* ---------------- СТАТИСТИКА ---------------- */
-SCREENS.stats = () => {
+/* ---------------- ПРОГРЕСС ---------------- */
+SCREENS.progress = () => {
   const m = sub.calM ? new Date(sub.calM) : new Date(); m.setDate(1);
   const y = m.getFullYear(), mo = m.getMonth(), dim = new Date(y, mo + 1, 0).getDate(), off = (m.getDay() + 6) % 7;
   let cal = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(d => `<div class="h">${d}</div>`).join('') + '<div style="border:0"></div>'.repeat(off);
   for (let d = 1; d <= dim; d++) {
     const k = `${y}-${pad(mo + 1)}-${pad(d)}`, hh = S.history[k];
-    cal += `<div class="${hh?.ok ? 'ok' : hh?.fail ? 'fail' : ''} ${k === dkey() ? 'today' : ''}" title="${k}">${hh?.rest ? '🧪' : d}</div>`;
+    cal += `<div class="${hh?.ok || hh?.rest ? 'ok' : hh?.fail ? 'fail' : ''} ${k === dkey() ? 'today' : ''}">${d}</div>`;
   }
-  const okDays = Object.values(S.history).filter(x => x.ok).length, failDays = Object.values(S.history).filter(x => x.fail).length;
-  const focusMin = S.dungeons.filter(x => x.ok).reduce((a, b) => a + b.min, 0);
-  let h = win('[Статистика]', `<div class="grid2">
-    <div class="card center"><div class="sub">Серия</div><div class="levelBig" style="font-size:34px">${S.streak}</div><div class="sub">лучшая ${S.best}</div></div>
-    <div class="card center"><div class="sub">Квестов выполнено</div><div class="levelBig" style="font-size:34px">${okDays}</div><div class="sub">провалов ${failDays}</div></div>
-    <div class="card center"><div class="sub">Фокус</div><div class="levelBig" style="font-size:28px">${Math.round(focusMin / 60 * 10) / 10}ч</div><div class="sub">${S.dungeonCount} данжей</div></div>
-    <div class="card center"><div class="sub">Врата</div><div class="levelBig" style="font-size:28px">${S.gatesCleared}</div><div class="sub">красных ${S.redCleared}</div></div></div>`);
+  const okDays = Object.values(S.history).filter(x => x.ok).length;
+  let h = win('[Прогресс]', `<div class="grid3">
+    <div class="card center"><div class="sub">Серия</div><div class="levelBig" style="font-size:32px">${S.streak}</div></div>
+    <div class="card center"><div class="sub">Лучшая</div><div class="levelBig" style="font-size:32px">${S.best}</div></div>
+    <div class="card center"><div class="sub">Квестов</div><div class="levelBig" style="font-size:32px">${okDays}</div></div></div>`);
+  h += win('[Календарь]', `<div class="row mb"><button class="btn sm ghost" data-act="calM:-1">‹</button><div class="grow center" style="letter-spacing:.14em">${m.toLocaleString('ru', { month: 'long', year: 'numeric' }).toUpperCase()}</div><button class="btn sm ghost" data-act="calM:1">›</button></div><div class="cal">${cal}</div>
+    <p class="sub mt">Синий — квест выполнен, красный — пропущен.</p>`);
   h += win('[EXP за 30 дней]', `<canvas class="chart" id="chXp"></canvas>`);
   h += win('[Характеристики]', `<canvas class="chart" id="chSt" style="height:220px"></canvas>`);
-  h += win('[Календарь серий]', `<div class="row mb"><button class="btn sm ghost" data-act="calM:-1">‹</button><div class="grow center" style="letter-spacing:.14em">${m.toLocaleString('ru', { month: 'long', year: 'numeric' }).toUpperCase()}</div><button class="btn sm ghost" data-act="calM:1">›</button></div><div class="cal">${cal}</div>`);
-  if (S.gym.log.length) h += win('[Тоннаж в зале, 8 недель]', `<canvas class="chart" id="chGym"></canvas>`);
   return h;
 };
 ACT.calM = d => { const m = sub.calM ? new Date(sub.calM) : new Date(); m.setDate(1); m.setMonth(m.getMonth() + +d); sub.calM = m.getTime(); render(); };
@@ -1620,14 +876,10 @@ function radar(id) {
   x.fillStyle = '#eaf6ff'; x.font = '10px sans-serif'; x.textAlign = 'center';
   ks.forEach((k, i) => { const [a, b] = pt(i, 1.17); x.fillText(STATS[k].n + ' ' + S.stats[k], a, b + 3); });
 }
-AFTER.stats = () => {
+AFTER.progress = () => {
   const days = [], lab = []; for (let i = 29; i >= 0; i--) { const k = addDays(dkey(), -i); days.push(S.xpLog[k] || 0); lab.push(i % 5 === 0 ? k.slice(8) : ''); }
   barChart('chXp', days, lab);
   radar('chSt');
-  if ($('#chGym')) {
-    const v = [], l = []; for (let i = 7; i >= 0; i--) { const wk = addDays(weekKey(), -7 * i), we = addDays(wk, 7); v.push(S.gym.log.filter(g => g.d >= wk && g.d < we).reduce((a, g) => a + g.s * g.r * (g.w || 1), 0)); l.push(wk.slice(5)); }
-    barChart('chGym', v, l, '#ffcf4a');
-  }
 };
 
 /* ---------------- НАСТРОЙКИ ---------------- */
@@ -1638,73 +890,81 @@ SCREENS.settings = () => {
     <label class="lb">Имя Игрока</label><div class="row"><input class="field" id="setName" maxlength="24" value="${esc(S.name)}"><button class="btn sm" data-act="setName">OK</button></div>
     <h3>Звук и отклик</h3>
     ${tg('sfx', 'Звуковые эффекты')}${tg('music', 'Фоновая музыка')}
-    <div class="toggle"><span>Музыка</span><select class="field" id="musMode" style="width:150px;min-height:36px;padding:4px 8px;font-size:14px">
-      <option value="auto" ${st.musicMode === 'auto' ? 'selected' : ''}>По ситуации</option><option value="battle" ${st.musicMode === 'battle' ? 'selected' : ''}>Тренировка</option><option value="calm" ${st.musicMode === 'calm' ? 'selected' : ''}>Учёба</option></select></div>
-    ${tg('voice', 'Голос Системы')}${tg('vibe', 'Вибрация')}
-    <button class="btn sm ghost full mt" data-act="testVoice">Проверить голос и звук</button>`);
-  h += win('[Уведомления]', `
+    <div class="toggle"><span>Тип музыки</span><select class="field" id="musMode" style="width:150px;min-height:36px;padding:4px 8px;font-size:14px">
+      <option value="auto" ${st.musicMode === 'auto' ? 'selected' : ''}>По экрану</option><option value="battle" ${st.musicMode === 'battle' ? 'selected' : ''}>Тренировка</option><option value="calm" ${st.musicMode === 'calm' ? 'selected' : ''}>Спокойная</option></select></div>
+    ${tg('vibe', 'Вибрация')}`);
+  h += win('[Напоминания]', `
     <div class="grid3"><div><label class="lb">Квест</label><input class="field" type="time" id="tm_morning" value="${T.morning}"></div>
     <div><label class="lb">3 часа</label><input class="field" type="time" id="tm_warn1" value="${T.warn1}"></div>
     <div><label class="lb">Внимание</label><input class="field" type="time" id="tm_warn2" value="${T.warn2}"></div></div>
     <button class="btn sm full mt" data-act="saveTimes">Сохранить время</button>
-    ${tg('notif', 'Системные уведомления (пока приложение открыто)')}
-    <p class="sub mt">Веб-приложение не может надёжно будить телефон в фоне. Поэтому Система показывает пропущенные окна при каждом открытии, а для настоящих напоминаний:</p>
-    <button class="btn gold full mt" data-act="ics">📅 Скачать напоминания в Календарь (.ics)</button>
-    <p class="sub mt">iPhone: открой файл → «Добавить все». Или: Часы → Будильник на ${T.morning}, ${T.warn1}, ${T.warn2} с подписью «SYSTEM». Можно также Команды → Автоматизация → «Время суток» → «Открыть приложение SYSTEM».<br>Android: открой .ics в Google Календаре, или поставь будильники в «Часах».</p>`);
-  h += win('[Ежедневный квест]', `
-    <p class="sub">Сложность растёт сама на 5–10% в неделю. Текущий множитель: <b class="mono">×${S.diff.toFixed(2)}</b></p>
+    <p class="sub mt">В это время Система показывает окно, если приложение открыто, или сразу при следующем открытии. Чтобы телефон напоминал сам, добавь события в календарь:</p>
+    <button class="btn gold full mt" data-act="ics">📅 Скачать напоминания (.ics)</button>
+    <p class="sub mt">iPhone: открой файл → «Добавить все». Android: открой файл в Google Календаре. Или поставь будильники в «Часах».</p>`);
+  h += win('[Задания ежедневного квеста]', `
+    <p class="sub">Сложность растёт сама на 5–10% в неделю. Сейчас: <b class="mono">×${S.diff.toFixed(2)}</b></p>
     ${S.tasks.map((t, i) => `<div class="card"><div class="row"><input class="field grow" id="tn_${i}" value="${esc(t.name)}" maxlength="30"><button class="step" data-act="tDel:${i}">×</button></div>
       <div class="grid3 mt"><div><label class="lb">Норма</label><input class="field" id="tb_${i}" type="number" inputmode="decimal" value="${t.base}"></div>
       <div><label class="lb">Ед.</label><input class="field" id="tu_${i}" value="${esc(t.unit)}" maxlength="6"></div>
       <div><label class="lb">Шаг</label><input class="field" id="ts_${i}" type="number" inputmode="decimal" value="${t.step}"></div></div>
-      <div class="grid2"><div><label class="lb">Хар-ка</label><select class="field" id="tt_${i}">${Object.entries(STATS).map(([k, s]) => `<option value="${k}" ${t.stat === k ? 'selected' : ''}>${s.n}</option>`).join('')}</select></div>
-      <div><label class="lb">Навык</label><input class="field" id="tk_${i}" value="${esc(t.skill || '')}" maxlength="24"></div></div></div>`).join('')}
+      <label class="lb">Характеристика</label><select class="field" id="tt_${i}">${Object.entries(STATS).map(([k, s]) => `<option value="${k}" ${t.stat === k ? 'selected' : ''}>${s.n}</option>`).join('')}</select></div>`).join('')}
     <div class="grid2"><button class="btn sm ghost" data-act="tNew">+ Задание</button><button class="btn sm" data-act="tSave">Сохранить</button></div>
     <button class="btn sm ghost full mt" data-act="diffReset">Сбросить сложность до ×1</button>`);
-  h += win('[Резервная копия]', `<p class="sub">Все данные хранятся только на этом телефоне. Сохраняйте копию в файл.</p>
+  h += win('[Данные]', `<p class="sub">Все данные хранятся только на этом телефоне. Сохраняйте копию в файл.</p>
     <div class="grid2 mt"><button class="btn sm" data-act="exp">⬇ Экспорт</button><button class="btn sm" data-act="imp">⬆ Импорт</button></div>
     <input type="file" id="impF" accept=".json,application/json" class="hidden">
     <button class="btn sm red full mt" data-act="wipe">Удалить все данные</button>`);
-  h += `<p class="sub center mb">SYSTEM v1 · офлайн · данные на устройстве</p>`;
+  h += `<p class="sub center mb">SYSTEM v2 · офлайн · данные на устройстве</p>`;
   return h;
+};
+AFTER.settings = () => {
+  $('#musMode').onchange = e => { S.settings.musicMode = e.target.value; save(); if (S.settings.music) { MUSIC.stop(true); musicFor(cur === 'quests' ? 'battle' : 'calm'); } };
 };
 Object.assign(ACT, {
   tg: k => {
     S.settings[k] = !S.settings[k]; save(); AU.init(); AU.click();
-    if (k === 'music') S.settings.music ? musicFor(null) : MUSIC.stop();
-    if (k === 'voice' && !S.settings.voice) speechSynthesis?.cancel();
-    if (k === 'notif' && S.settings.notif && 'Notification' in window) Notification.requestPermission().then(p => { if (p !== 'granted') { S.settings.notif = false; save(); toast('Разрешение не выдано'); render(); } else notify('[SYSTEM]', 'Уведомления включены.'); });
-    if (k === 'notif' && !('Notification' in window)) { S.settings.notif = false; save(); toast('Уведомления не поддерживаются. Установите на главный экран.'); }
+    if (k === 'music') S.settings.music ? musicFor(cur === 'quests' ? 'battle' : 'calm') : MUSIC.stop();
     render();
   },
   setName: () => { const v = $('#setName').value.trim(); if (v) { S.name = v; save(); toast('Имя изменено'); render(); } },
-  testVoice: () => { AU.init(); AU.ding(); setTimeout(() => VOICE.say('Система активна. Добро пожаловать, Игрок.'), 300); },
   saveTimes: () => { ['morning', 'warn1', 'warn2'].forEach(k => S.settings.times[k] = $('#tm_' + k).value || S.settings.times[k]); save(); toast('Время сохранено'); },
   ics: () => downloadICS(),
-  tNew: () => { saveTasksFromForm(); S.tasks.push({ id: uid(), name: 'Новое задание', base: 10, unit: 'раз', stat: 'str', skill: '', step: 1, kind: 'reps' }); save(); render(); },
-  tDel: i => { saveTasksFromForm(); S.tasks.splice(+i, 1); save(); render(); },
+  tNew: () => { saveTasksFromForm(); S.tasks.push({ id: uid(), name: 'Новое задание', base: 10, anime: 0, unit: 'раз', stat: 'str', step: 1, kind: 'reps' }); save(); rebuildDaily(); render(); },
+  tDel: i => { saveTasksFromForm(); S.tasks.splice(+i, 1); save(); rebuildDaily(); render(); },
   tSave: () => { saveTasksFromForm(); toast('Задания сохранены'); render(); },
   diffReset: () => { S.diff = 1; save(); rebuildDaily(); toast('Сложность ×1'); render(); },
-  exp: () => { const b = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }); dl(b, `SYSTEM-backup-${dkey()}.json`); },
-  imp: () => { const f = $('#impF'); f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (!d.v || !d.stats) throw 0; S = d; load2(); save(); toast('Данные восстановлены'); render(); } catch (e) { toast('Неверный файл'); } }; f.click(); },
-  wipe: async () => { const r = await sysWin({ title: '[ВНИМАНИЕ]', color: 'red', text: 'Удалить все данные Игрока безвозвратно?\nСначала сделайте экспорт.', voice: false, buttons: [{ t: 'Отмена', cls: 'ghost', v: 0 }, { t: 'Удалить', cls: 'red', v: 1 }] }); if (r) { localStorage.removeItem(SKEY); location.reload(); } },
+  exp: () => dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `SYSTEM-backup-${dkey()}.json`),
+  imp: () => {
+    const f = $('#impF');
+    f.onchange = async () => {
+      try { const d = JSON.parse(await f.files[0].text()); if (!d || typeof d !== 'object' || !d.stats) throw 0; S = migrate(d); S.awakened = true; save(); rollover(); toast('Данные восстановлены'); render(); }
+      catch (e) { toast('Неверный файл'); }
+    };
+    f.click();
+  },
+  wipe: async () => {
+    const r = await sysWin({ title: '[ВНИМАНИЕ]', color: 'red', text: 'Удалить все данные Игрока безвозвратно?\nСначала сделайте экспорт.', buttons: [{ t: 'Отмена', cls: 'ghost', v: 0 }, { t: 'Удалить', cls: 'red', v: 1 }] });
+    if (r) { localStorage.removeItem(SKEY); location.reload(); }
+  },
 });
-function load2() { const f = freshState(); for (const k in f) if (S[k] === undefined) S[k] = f[k]; }
 function saveTasksFromForm() {
   S.tasks.forEach((t, i) => {
     if (!$('#tn_' + i)) return;
     t.name = $('#tn_' + i).value.trim() || t.name; t.base = Math.max(.1, +$('#tb_' + i).value || t.base); t.unit = $('#tu_' + i).value || t.unit;
-    t.step = Math.max(.1, +$('#ts_' + i).value || t.step); t.stat = $('#tt_' + i).value; t.skill = $('#tk_' + i).value.trim();
-    if (/км|km/i.test(t.unit)) t.kind = 'run'; else if (/стр/i.test(t.unit)) t.kind = 'pages'; else if (/мин|ч/i.test(t.unit) && t.stat === 'int') t.kind = 'study'; else if (t.kind === 'pages' || t.kind === 'study' || t.kind === 'run') t.kind = 'reps';
+    t.step = Math.max(.1, +$('#ts_' + i).value || t.step); t.stat = $('#tt_' + i).value;
     if (t.anime && t.anime < t.base) t.anime = 0;
   });
   save(); rebuildDaily();
 }
-function rebuildDaily() { const old = S.daily; S.daily = makeDaily(); if (old && old.date === S.daily.date) { S.daily.done = old.done; S.daily.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) t.count = o.count; }); } save(); }
+function rebuildDaily() {
+  const old = S.daily; S.daily = makeDaily();
+  if (old && old.date === S.daily.date) { S.daily.done = old.done; S.daily.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; } }); }
+  save();
+}
 function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 function downloadICS() {
   const T = S.settings.times, d = dkey().replace(/-/g, '');
-  const ev = (id, t, sum, desc) => { const hhmm = t.replace(':', '') + '00'; return ['BEGIN:VEVENT', `UID:system-${id}-${d}@system.local`, `DTSTAMP:${d}T000000`, `DTSTART:${d}T${hhmm}`, `DURATION:PT5M`, 'RRULE:FREQ=DAILY', `SUMMARY:${sum}`, `DESCRIPTION:${desc}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', `DESCRIPTION:${sum}`, 'END:VALARM', 'END:VEVENT'].join('\r\n'); };
+  const ev = (id, t, sum, desc) => ['BEGIN:VEVENT', `UID:system-${id}-${d}@system.local`, `DTSTAMP:${d}T000000`, `DTSTART:${d}T${t.replace(':', '')}00`, 'DURATION:PT5M', 'RRULE:FREQ=DAILY', `SUMMARY:${sum}`, `DESCRIPTION:${desc}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', `DESCRIPTION:${sum}`, 'END:VALARM', 'END:VEVENT'].join('\r\n');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SYSTEM//RU', 'CALSCALE:GREGORIAN',
     ev('m', T.morning, '[SYSTEM] Ежедневный квест прибыл', 'Подготовка к тому\\, чтобы стать сильным.'),
     ev('w1', T.warn1, '[SYSTEM] Осталось 3 часа', 'Ежедневный квест не выполнен?'),
@@ -1726,13 +986,13 @@ async function awakening() {
   AU.init(); $('#awTap').remove();
   AU.hum(); await sleep(2600);
   // согласие
-  for (let i = 0; ; i++) {
+  for (;;) {
     const r = await sysWin({ title: '[SYSTEM]', text: 'Вы получили право стать Игроком.\nПринять?', speed: 40, buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Да', v: 1 }] });
     if (r) break;
-    await sysWin({ title: '[SYSTEM]', color: 'red', text: 'Отказ принят к рассмотрению...', voice: false, buttons: [{ t: '...' }],
+    await sysWin({ title: '[SYSTEM]', color: 'red', text: 'Отказ принят к рассмотрению...', buttons: [{ t: '...' }],
       onOpen: async (w, close) => { const b = w.querySelector('.wbtns'); b.style.visibility = 'hidden'; const p = w.querySelector('.wtext');
         for (let n = 3; n > 0; n--) { p.textContent = `Обратный отсчёт: ${n}`; AU.error(); vibe(80); await sleep(900); }
-        p.textContent = 'Отказ невозможен.'; p.classList.add('glitch'); AU.siren(1.2); VOICE.say('Отказ невозможен.'); FX.flash('rgba(255,30,50,.5)'); await sleep(1800); close(); } });
+        p.textContent = 'Отказ невозможен.'; p.classList.add('glitch'); AU.siren(1.2); FX.flash('rgba(255,30,50,.5)'); await sleep(1800); close(); } });
   }
   // имя
   let name = '';
@@ -1740,11 +1000,11 @@ async function awakening() {
     buttons: [{ t: 'Подтвердить', fn: w => { name = w.querySelector('#awName').value.trim(); if (!name) { AU.error(); toast('Введите имя'); return false; } } }],
     onOpen: w => setTimeout(() => w.querySelector('#awName')?.focus(), 50) });
   S.name = name;
-  await sysWin({ title: '[SYSTEM]', text: `Регистрация Игрока завершена.\nДобро пожаловать, Игрок ${name}.`, voiceText: 'Регистрация Игрока завершена. Добро пожаловать, Игрок.' });
+  await sysWin({ title: '[SYSTEM]', text: `Регистрация Игрока завершена.\nДобро пожаловать, Игрок ${name}.` });
   // сканирование
-  await sysWin({ title: '[SYSTEM]', text: 'Оценка ранга...', voice: false, html: `<div class="mt">${'<div class="bar xp"><i id="scanB" style="width:0"></i></div>'}</div><p class="sub center mt mono" id="scanT">СКАНИРОВАНИЕ ФИЗИЧЕСКИХ ДАННЫХ</p>`, buttons: [{ t: '...' }],
+  await sysWin({ title: '[SYSTEM]', text: 'Оценка ранга...', html: `<div class="mt"><div class="bar xp"><i id="scanB" style="width:0"></i></div></div><p class="sub center mt mono" id="scanT">СКАНИРОВАНИЕ ФИЗИЧЕСКИХ ДАННЫХ</p>`, buttons: [{ t: '...' }],
     onOpen: async (w, close) => {
-      w.querySelector('.wbtns').style.visibility = 'hidden'; VOICE.say('Оценка ранга.');
+      w.querySelector('.wbtns').style.visibility = 'hidden';
       const steps = ['СКАНИРОВАНИЕ ФИЗИЧЕСКИХ ДАННЫХ', 'АНАЛИЗ МАНЫ', 'ОЦЕНКА ПОТЕНЦИАЛА', 'СИНХРОНИЗАЦИЯ'];
       for (let p = 0; p <= 100; p += 2) { $('#scanB').style.width = p + '%'; $('#scanT').textContent = steps[Math.min(3, p / 26 | 0)] + ' ' + p + '%'; if (p % 10 === 0) AU.tick(); await sleep(55); }
       await sleep(400); close();
@@ -1753,7 +1013,7 @@ async function awakening() {
   setTimeout(() => FX.big('E', 'РАНГ ОПРЕДЕЛЁН', '', '#9aa7b8'), 1100);
   await sleep(3300);
   S.awakened = true; S.rank = 'E'; S.created = Date.now(); S.lastDay = dkey(); S.daily = makeDaily(); save();
-  await sysWin({ title: '[SYSTEM]', text: `Ранг Игрока: E.\nНачинается обучение.\nВыполняйте ежедневный квест, чтобы стать сильнее.`, buttons: [{ t: 'Начать' }] });
+  await sysWin({ title: '[SYSTEM]', text: 'Ранг Игрока: E.\nВыполняйте ежедневный квест, чтобы стать сильнее.', buttons: [{ t: 'Начать' }] });
   d.style.transition = 'opacity 1s'; d.style.opacity = 0; setTimeout(() => d.remove(), 1000);
   BG.ps.forEach(p => p.a = Math.random() * .6 + .15);
   startApp(true);
@@ -1763,50 +1023,31 @@ let started = false;
 function startApp(first) {
   started = true;
   $('#app').classList.remove('hidden');
-  passiveTick(); rollover(); ensureDaily();
-  // рейд, прерванный закрытием приложения
-  if (S.focusRun) { if (Date.now() >= S.focusRun.end && !S.focusRun.hiddenAt) finishFocus(true); else finishFocus(false, 'Связь с данжем потеряна.\nРейд провален.'); }
+  rollover(); ensureDaily(); save();
   render(true);
-  if (S.redGate?.state === 'inside') { if (Date.now() < S.redGate.until) showRedLock(); else finishRed(false); }
-  if (S.redGate?.state === 'appeared' && Date.now() - S.redGate.appeared > 3 * 3600e3) { S.redGate = null; save(); }
-  if (S.penalty.quest && S.penalty.zoneUntil > Date.now()) setTimeout(showPenaltyZone, 400);
-  if (S.urgent && Date.now() > S.urgent.until) urgentDone();
-  const h = new Date().getHours();
-  if (h < 4 && !first) hidden('night');
-  if (isDoubleDay() && S.doubleNotified !== dkey()) { S.doubleNotified = dkey(); save(); setTimeout(() => { BG.tint = [179, 107, 255]; sysWin({ title: '[Секретное событие]', color: 'purple', text: 'Обнаружен Двойной данж.\nВесь полученный сегодня опыт удваивается.' }); }, 900); }
-  else if (isDoubleDay()) BG.tint = [179, 107, 255];
-  if (!first) { checkSchedule(true); maybeRedGate(); maybeUrgent(); }
-  else setTimeout(() => sysWin({ title: '[Ежедневный квест прибыл]', text: 'Подготовка к тому, чтобы стать сильным.\nПерейдите в раздел «Квесты».', buttons: [{ t: 'К квесту', fn: () => go('quests') }] }), 600);
-  setInterval(loopTick, 20000);
+  if (first) setTimeout(() => sysWin({ title: '[Ежедневный квест прибыл]', text: 'Подготовка к тому, чтобы стать сильным.\nПерейдите в раздел «Квест».', buttons: [{ t: 'К квесту', fn: () => go('quests') }] }), 600);
+  else checkSchedule();
+  setInterval(() => { if (S.lastDay !== dkey()) { rollover(); render(); } checkSchedule(); }, 20000);
 }
-function passiveTick() {
-  const now = Date.now(), hrs = (now - (S.lastTick || now)) / 3600e3;
-  if (hrs > 0) { S.fatigue = Math.max(0, S.fatigue - hrs * 5); S.mp = Math.min(maxMp(), S.mp + hrs * 4); S.hp = Math.min(maxHp(), S.hp + hrs * 1.5); }
-  S.lastTick = now; save();
-}
-function loopTick() {
-  passiveTick();
-  if (S.lastDay !== dkey()) { rollover(); render(); }
-  checkSchedule(false);
-  if (S.urgent && Date.now() > S.urgent.until + 1000 && cur !== 'quests') urgentDone();
-  if (cur === 'status') { refreshTop(); }
-}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && started) { rollover(); checkSchedule(); render(); }
+});
 
-/* музыка: кнопка в шапке */
+/* музыка: кнопка в шапке — выкл → спокойная → тренировка */
 $('#btnMusic').onclick = () => {
   AU.init();
   const order = ['off', 'calm', 'battle']; const curM = !S.settings.music ? 'off' : S.settings.musicMode === 'auto' ? (MUSIC.mode || 'calm') : S.settings.musicMode;
   const nx = order[(order.indexOf(curM) + 1) % 3];
   if (nx === 'off') { S.settings.music = false; MUSIC.stop(); toast('Музыка выключена'); }
-  else { S.settings.music = true; S.settings.musicMode = nx; MUSIC.start(nx); toast(nx === 'battle' ? '⚔ Музыка: тренировка' : '♪ Музыка: учёба'); }
-  save();
+  else { S.settings.music = true; S.settings.musicMode = nx; MUSIC.start(nx); toast(nx === 'battle' ? '⚔ Музыка: тренировка' : '♪ Музыка: спокойная'); }
+  save(); if (cur === 'settings') render();
 };
 /* первый жест — разблокировать звук */
-document.addEventListener('pointerdown', () => { AU.init(); if (S?.settings.music && !MUSIC.mode && started) musicFor(null); }, { once: true });
+document.addEventListener('pointerdown', () => { AU.init(); if (S?.settings.music && !MUSIC.mode && started) musicFor(cur === 'quests' ? 'battle' : 'calm'); }, { once: true });
 
 /* запуск */
 load(); BG.init(); FX.init();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(r => swReg = r).catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (S.awakened) startApp(false); else awakening();
 updMusicBtn();
 </script>

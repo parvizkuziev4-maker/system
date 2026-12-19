@@ -62,18 +62,7 @@ const AU = {
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .1); g.gain.setValueAtTime(.12, t + dur - .3); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(f); f.connect(g); g.connect(this.sfxBus); o.start(t); o.stop(t + dur + .1);
     this.osc('square', 55, t, dur, .05, null, .2); },
-  arise() { if (!this.ok()) return; const t = this.t;
-    [36.7, 37.1, 55, 73.4].forEach(f => { const { g } = this.osc('sawtooth', f, t, 5, .07, null, 1.5); const lp = this.ctx.createBiquadFilter(); });
-    const { fl } = this.noise(t, 4.5, .12, 'lowpass', 120, 4); fl.frequency.exponentialRampToValueAtTime(900, t + 2.3); fl.frequency.exponentialRampToValueAtTime(100, t + 4.5);
-    const hit = this.osc('sine', 90, t + 2.2, 2.5, .6); hit.o.frequency.exponentialRampToValueAtTime(30, t + 4.5);
-    this.noise(t + 2.2, 1, .35, 'lowpass', 600, 1);
-    [146.8, 174.6, 220, 293.7].forEach(f => { const { g } = this.osc('sawtooth', f, t + 2.2, 3, .025, null, .3); this.toRev(g); }); },
   rankUp() { this.levelUp(); },
-  boss() { if (!this.ok()) return; const t = this.t;
-    [220, 277.2, 329.6, 440].forEach((f, i) => { const { g } = this.osc('sawtooth', f, t + i * .12, 1.4, .05); this.toRev(g); });
-    this.osc('sine', 60, t, 1.5, .4).o.frequency.exponentialRampToValueAtTime(30, t + 1.5); },
-  purple() { if (!this.ok()) return; const t = this.t;
-    [415.3, 523.25, 622.25, 830.6].forEach((f, i) => { const { g } = this.osc('sine', f, t + i * .09, 1.6, .07); this.toRev(g); }); },
 };
 
 /* ---------------- MUSIC (генеративная) ---------------- */
@@ -152,24 +141,4 @@ function musicFor(ctx) { // ctx: 'battle' | 'calm' | null
   MUSIC.start(ctx || 'calm');
 }
 function updMusicBtn() { const b = $('#btnMusic'); if (b) { b.style.opacity = MUSIC.mode ? 1 : .45; b.textContent = MUSIC.mode === 'battle' ? '⚔' : '♪'; } }
-
-/* ---------------- VOICE ---------------- */
-const VOICE = {
-  v: null,
-  pickVoice() {
-    const vs = speechSynthesis.getVoices().filter(v => /^ru/i.test(v.lang));
-    this.v = vs.find(v => /yuri|юрий|dmitri|pavel|male|maxim|milena/i.test(v.name)) || vs[0] || null;
-  },
-  say(text) {
-    if (!S?.settings.voice || !('speechSynthesis' in window)) return;
-    try {
-      if (!this.v) this.pickVoice();
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[\[\]«»]/g, '').slice(0, 260));
-      u.lang = 'ru-RU'; if (this.v) u.voice = this.v; u.pitch = .1; u.rate = .88; u.volume = 1;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  },
-};
-if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => VOICE.pickVoice();
 </script>
