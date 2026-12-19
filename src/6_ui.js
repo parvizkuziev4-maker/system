@@ -165,7 +165,7 @@ SCREENS.settings = () => {
     <div class="grid2 mt"><button class="btn sm" data-act="exp">⬇ Экспорт</button><button class="btn sm" data-act="imp">⬆ Импорт</button></div>
     <input type="file" id="impF" accept=".json,application/json" class="hidden">
     <button class="btn sm red full mt" data-act="wipe">Удалить все данные</button>`);
-  h += `<p class="sub center mb">SYSTEM v2 · офлайн · данные на устройстве</p>`;
+  h += `<p class="sub center mb">SYSTEM v2 · офлайн · данные на устройстве</p><p class="sub center mb mono" style="font-size:10px;opacity:.7">${esc(screenInfo())}</p>`;
   return h;
 };
 AFTER.settings = () => {
