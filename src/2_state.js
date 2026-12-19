@@ -19,11 +19,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------------- константы ---------------- */
 const STATS = {
-  str: { n: 'СИЛА', d: 'зал, отжимания, силовые' },
-  vit: { n: 'ЖИВУЧЕСТЬ', d: 'бег, кардио, сон, вода' },
-  agi: { n: 'ЛОВКОСТЬ', d: 'растяжка, скакалка, скорость' },
-  int: { n: 'ИНТЕЛЛЕКТ', d: 'учёба, книги, английский' },
-  sen: { n: 'ЧУВСТВА', d: 'фокус, медитация, без телефона' },
+  str: { n: 'СИЛА', acc: 'СИЛУ', d: 'зал, отжимания, силовые' },
+  vit: { n: 'ЖИВУЧЕСТЬ', acc: 'ЖИВУЧЕСТЬ', d: 'бег, кардио, сон, вода' },
+  agi: { n: 'ЛОВКОСТЬ', acc: 'ЛОВКОСТЬ', d: 'растяжка, скакалка, скорость' },
+  int: { n: 'ИНТЕЛЛЕКТ', acc: 'ИНТЕЛЛЕКТ', d: 'учёба, книги, английский' },
+  sen: { n: 'ЧУВСТВА', acc: 'ЧУВСТВА', d: 'фокус, медитация, без телефона' },
 };
 const RANKS = [
   { id: 'E', c: '#9aa7b8', lv: 1 },
@@ -41,20 +41,27 @@ const DEFAULT_TASKS = [
   { id: 't4', name: 'Бег', base: 2, anime: 10, unit: 'км', stat: 'vit', step: 0.5, kind: 'run' },
   { id: 't5', name: 'Чтение книги', base: 20, anime: 50, unit: 'стр', stat: 'int', step: 5, kind: 'pages' },
   { id: 't6', name: 'Учёба', base: 60, anime: 120, unit: 'мин', stat: 'int', step: 10, kind: 'study' },
+  { id: 'namaz', name: 'Намаз', base: 5, anime: 0, unit: '', stat: '', step: 1, kind: 'namaz' },
 ];
+/* Намаз: всегда ровно 5, не зависит от очков, режима аниме и сложности */
+const NAMAZ_N = 5, NAMAZ_BONUS = 20;
+const isNamaz = t => t?.kind === 'namaz';
+const namazTask = () => ({ ...DEFAULT_TASKS.find(isNamaz) });
+/* Очки характеристик: каждое вложенное очко = +5% к норме и +10% опыта за задания этой характеристики */
+const PT_NORM = 0.05, PT_XP = 0.10, RESET_DAYS = 7;
 
 /* ---------------- состояние ---------------- */
 const SKEY = 'SYSTEM_SAVE_V1';
 function freshState() {
   return {
-    v: 2, awakened: false, name: '', created: Date.now(),
+    v: 3, awakened: false, name: '', created: Date.now(),
     level: 1, xp: 0, points: 0,
     stats: { str: 10, vit: 10, agi: 10, int: 10, sen: 10 },
     rank: 'E',
     settings: { sfx: true, music: false, musicMode: 'auto', vibe: true, animeMode: false,
       times: { morning: '06:00', warn1: '21:00', warn2: '23:00' } },
     tasks: DEFAULT_TASKS.map(t => ({ ...t })),
-    diff: 1, diffWeek: weekKey(), animeUnlocked: false,
+    animeUnlocked: false, lastReset: 0, namazAdded: true,
     daily: null, lastDay: dkey(),
     history: {}, streak: 0, best: 0,
     xpLog: {}, notified: {},
@@ -80,16 +87,17 @@ function migrate(o) {
   for (const k of ['morning', 'warn1', 'warn2']) if (/^\d\d:\d\d$/.test(os.times?.[k] || '')) s.settings.times[k] = os.times[k];
   if (Array.isArray(o.tasks) && o.tasks.length) s.tasks = o.tasks.filter(t => t && typeof t === 'object').map(t => ({
     id: String(t.id || uid()), name: String(t.name || 'Задание'), base: num(+t.base, 10, .1), anime: num(+t.anime, 0),
-    unit: String(t.unit || 'раз'), stat: STATS[t.stat] ? t.stat : 'str', step: num(+t.step, 1, .1), kind: t.kind || 'reps',
-  }));
-  s.diff = num(o.diff, 1, 1);
-  if (typeof o.diffWeek === 'string') s.diffWeek = o.diffWeek;
-  s.animeUnlocked = !!o.animeUnlocked;
+    unit: String(t.unit ?? 'раз'), stat: STATS[t.stat] ? t.stat : 'str', step: num(+t.step, 1, .1), kind: t.kind || 'reps',
+  })).map(t => isNamaz(t) ? { ...namazTask(), name: t.name } : t);
+  // старая недельная сложность (diff) больше не используется — нормы зависят только от очков
+  s.lastReset = num(o.lastReset, 0);
+  s.animeUnlocked = !!o.animeUnlocked || s.level >= 25;
   if (!s.animeUnlocked) s.settings.animeMode = false;
   if (o.daily && typeof o.daily.date === 'string' && Array.isArray(o.daily.tasks)) s.daily = {
     date: o.daily.date, done: !!o.daily.done, anime: !!o.daily.anime, doneAt: o.daily.doneAt || 0,
+    inv: o.daily.inv && typeof o.daily.inv === 'object' ? o.daily.inv : null,
     tasks: o.daily.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: num(+t.step, 1, .1), target: num(+t.target, 1, .1), count: num(+t.count, 0),
-      paid: num(+t.paid, Math.min(1, num(+t.count, 0) / num(+t.target, 1, .1))) })),
+      paid: num(+t.paid, Math.min(1, num(+t.count, 0) / num(+t.target, 1, .1))), xm: num(+t.xm, 1), bonus: !!t.bonus })),
   };
   if (typeof o.lastDay === 'string') s.lastDay = o.lastDay;
   if (o.history && typeof o.history === 'object') for (const [k, h] of Object.entries(o.history)) {
@@ -99,6 +107,13 @@ function migrate(o) {
   if (o.xpLog && typeof o.xpLog === 'object') s.xpLog = o.xpLog;
   if (o.notified && typeof o.notified === 'object') s.notified = o.notified;
   s.rank = rankForLevel(s.level).id;   // ранг теперь зависит только от уровня
+  // Намаз добавляется в старые сохранения один раз (если потом удалить — не вернётся)
+  s.namazAdded = !!o.namazAdded;
+  if (!s.namazAdded) {
+    if (!s.tasks.some(isNamaz)) s.tasks.push(namazTask());
+    if (s.daily && !s.daily.done && !s.daily.tasks.some(isNamaz)) s.daily.tasks.push({ id: 'namaz', name: 'Намаз', unit: '', stat: '', kind: 'namaz', step: 1, target: NAMAZ_N, count: 0, paid: 0, xm: 1, bonus: false });
+    s.namazAdded = true;
+  }
   return s;
 }
 let S;
@@ -106,7 +121,7 @@ function load() {
   let raw = null;
   try { raw = JSON.parse(localStorage.getItem(SKEY)); } catch (e) { raw = null; }
   S = migrate(raw);
-  if (raw && raw.v !== 2) save(); // сохранить уже в новом формате
+  if (raw && raw.v !== 3) save(); // сохранить уже в новом формате
 }
 function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { toast('Ошибка сохранения'); } }
 
@@ -115,6 +130,10 @@ const xpNeed = l => Math.round(100 + (l - 1) * 40 + Math.pow(l - 1, 1.6) * 6);
 const rankObj = id => RANKS.find(r => r.id === id) || RANKS[0];
 const rankName = id => rankObj(id).name || id;
 function rankForLevel(l) { let r = RANKS[0]; for (const x of RANKS) if (l >= x.lv) r = x; return r; }
+/* Вложенные очки = всё, что выше базовых 10 */
+const inv = k => Math.max(0, (S.stats[k] || 10) - 10);
+const invAll = () => Object.fromEntries(Object.keys(STATS).map(k => [k, inv(k)]));
+const resetLeft = () => Math.max(0, Math.ceil((S.lastReset + RESET_DAYS * 864e5 - Date.now()) / 864e5));
 const nextRank = () => RANKS[RANKS.findIndex(r => r.id === S.rank) + 1] || null;
 
 function toast(msg) {

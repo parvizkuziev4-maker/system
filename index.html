@@ -142,7 +142,10 @@ label.lb{display:block;font-size:11px;letter-spacing:.12em;color:var(--dim);marg
 .statline{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(79,195,255,.15)}
 .statline .nm{flex:1}
 .statline .nm b{display:block;font-size:14px;letter-spacing:.12em}
-.statline .nm small{font-size:11px;color:var(--muted)}
+.statline .nm small{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.statline .nm small.eff{color:var(--dim)}
+.statline .nm small.eff.t-blue{color:var(--blue)}
+.step:disabled{opacity:.3}
 .statline .val{font-family:var(--mono);font-size:20px;min-width:44px;text-align:right;text-shadow:0 0 8px var(--blueGlow)}
 .plus{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);background:rgba(255,207,74,.08);font-size:22px;border-radius:2px;box-shadow:0 0 10px var(--goldGlow)}
 .plus[disabled]{opacity:.15;box-shadow:none}
@@ -248,11 +251,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------------- константы ---------------- */
 const STATS = {
-  str: { n: 'СИЛА', d: 'зал, отжимания, силовые' },
-  vit: { n: 'ЖИВУЧЕСТЬ', d: 'бег, кардио, сон, вода' },
-  agi: { n: 'ЛОВКОСТЬ', d: 'растяжка, скакалка, скорость' },
-  int: { n: 'ИНТЕЛЛЕКТ', d: 'учёба, книги, английский' },
-  sen: { n: 'ЧУВСТВА', d: 'фокус, медитация, без телефона' },
+  str: { n: 'СИЛА', acc: 'СИЛУ', d: 'зал, отжимания, силовые' },
+  vit: { n: 'ЖИВУЧЕСТЬ', acc: 'ЖИВУЧЕСТЬ', d: 'бег, кардио, сон, вода' },
+  agi: { n: 'ЛОВКОСТЬ', acc: 'ЛОВКОСТЬ', d: 'растяжка, скакалка, скорость' },
+  int: { n: 'ИНТЕЛЛЕКТ', acc: 'ИНТЕЛЛЕКТ', d: 'учёба, книги, английский' },
+  sen: { n: 'ЧУВСТВА', acc: 'ЧУВСТВА', d: 'фокус, медитация, без телефона' },
 };
 const RANKS = [
   { id: 'E', c: '#9aa7b8', lv: 1 },
@@ -270,20 +273,27 @@ const DEFAULT_TASKS = [
   { id: 't4', name: 'Бег', base: 2, anime: 10, unit: 'км', stat: 'vit', step: 0.5, kind: 'run' },
   { id: 't5', name: 'Чтение книги', base: 20, anime: 50, unit: 'стр', stat: 'int', step: 5, kind: 'pages' },
   { id: 't6', name: 'Учёба', base: 60, anime: 120, unit: 'мин', stat: 'int', step: 10, kind: 'study' },
+  { id: 'namaz', name: 'Намаз', base: 5, anime: 0, unit: '', stat: '', step: 1, kind: 'namaz' },
 ];
+/* Намаз: всегда ровно 5, не зависит от очков, режима аниме и сложности */
+const NAMAZ_N = 5, NAMAZ_BONUS = 20;
+const isNamaz = t => t?.kind === 'namaz';
+const namazTask = () => ({ ...DEFAULT_TASKS.find(isNamaz) });
+/* Очки характеристик: каждое вложенное очко = +5% к норме и +10% опыта за задания этой характеристики */
+const PT_NORM = 0.05, PT_XP = 0.10, RESET_DAYS = 7;
 
 /* ---------------- состояние ---------------- */
 const SKEY = 'SYSTEM_SAVE_V1';
 function freshState() {
   return {
-    v: 2, awakened: false, name: '', created: Date.now(),
+    v: 3, awakened: false, name: '', created: Date.now(),
     level: 1, xp: 0, points: 0,
     stats: { str: 10, vit: 10, agi: 10, int: 10, sen: 10 },
     rank: 'E',
     settings: { sfx: true, music: false, musicMode: 'auto', vibe: true, animeMode: false,
       times: { morning: '06:00', warn1: '21:00', warn2: '23:00' } },
     tasks: DEFAULT_TASKS.map(t => ({ ...t })),
-    diff: 1, diffWeek: weekKey(), animeUnlocked: false,
+    animeUnlocked: false, lastReset: 0, namazAdded: true,
     daily: null, lastDay: dkey(),
     history: {}, streak: 0, best: 0,
     xpLog: {}, notified: {},
@@ -309,16 +319,17 @@ function migrate(o) {
   for (const k of ['morning', 'warn1', 'warn2']) if (/^\d\d:\d\d$/.test(os.times?.[k] || '')) s.settings.times[k] = os.times[k];
   if (Array.isArray(o.tasks) && o.tasks.length) s.tasks = o.tasks.filter(t => t && typeof t === 'object').map(t => ({
     id: String(t.id || uid()), name: String(t.name || 'Задание'), base: num(+t.base, 10, .1), anime: num(+t.anime, 0),
-    unit: String(t.unit || 'раз'), stat: STATS[t.stat] ? t.stat : 'str', step: num(+t.step, 1, .1), kind: t.kind || 'reps',
-  }));
-  s.diff = num(o.diff, 1, 1);
-  if (typeof o.diffWeek === 'string') s.diffWeek = o.diffWeek;
-  s.animeUnlocked = !!o.animeUnlocked;
+    unit: String(t.unit ?? 'раз'), stat: STATS[t.stat] ? t.stat : 'str', step: num(+t.step, 1, .1), kind: t.kind || 'reps',
+  })).map(t => isNamaz(t) ? { ...namazTask(), name: t.name } : t);
+  // старая недельная сложность (diff) больше не используется — нормы зависят только от очков
+  s.lastReset = num(o.lastReset, 0);
+  s.animeUnlocked = !!o.animeUnlocked || s.level >= 25;
   if (!s.animeUnlocked) s.settings.animeMode = false;
   if (o.daily && typeof o.daily.date === 'string' && Array.isArray(o.daily.tasks)) s.daily = {
     date: o.daily.date, done: !!o.daily.done, anime: !!o.daily.anime, doneAt: o.daily.doneAt || 0,
+    inv: o.daily.inv && typeof o.daily.inv === 'object' ? o.daily.inv : null,
     tasks: o.daily.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: num(+t.step, 1, .1), target: num(+t.target, 1, .1), count: num(+t.count, 0),
-      paid: num(+t.paid, Math.min(1, num(+t.count, 0) / num(+t.target, 1, .1))) })),
+      paid: num(+t.paid, Math.min(1, num(+t.count, 0) / num(+t.target, 1, .1))), xm: num(+t.xm, 1), bonus: !!t.bonus })),
   };
   if (typeof o.lastDay === 'string') s.lastDay = o.lastDay;
   if (o.history && typeof o.history === 'object') for (const [k, h] of Object.entries(o.history)) {
@@ -328,6 +339,13 @@ function migrate(o) {
   if (o.xpLog && typeof o.xpLog === 'object') s.xpLog = o.xpLog;
   if (o.notified && typeof o.notified === 'object') s.notified = o.notified;
   s.rank = rankForLevel(s.level).id;   // ранг теперь зависит только от уровня
+  // Намаз добавляется в старые сохранения один раз (если потом удалить — не вернётся)
+  s.namazAdded = !!o.namazAdded;
+  if (!s.namazAdded) {
+    if (!s.tasks.some(isNamaz)) s.tasks.push(namazTask());
+    if (s.daily && !s.daily.done && !s.daily.tasks.some(isNamaz)) s.daily.tasks.push({ id: 'namaz', name: 'Намаз', unit: '', stat: '', kind: 'namaz', step: 1, target: NAMAZ_N, count: 0, paid: 0, xm: 1, bonus: false });
+    s.namazAdded = true;
+  }
   return s;
 }
 let S;
@@ -335,7 +353,7 @@ function load() {
   let raw = null;
   try { raw = JSON.parse(localStorage.getItem(SKEY)); } catch (e) { raw = null; }
   S = migrate(raw);
-  if (raw && raw.v !== 2) save(); // сохранить уже в новом формате
+  if (raw && raw.v !== 3) save(); // сохранить уже в новом формате
 }
 function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { toast('Ошибка сохранения'); } }
 
@@ -344,6 +362,10 @@ const xpNeed = l => Math.round(100 + (l - 1) * 40 + Math.pow(l - 1, 1.6) * 6);
 const rankObj = id => RANKS.find(r => r.id === id) || RANKS[0];
 const rankName = id => rankObj(id).name || id;
 function rankForLevel(l) { let r = RANKS[0]; for (const x of RANKS) if (l >= x.lv) r = x; return r; }
+/* Вложенные очки = всё, что выше базовых 10 */
+const inv = k => Math.max(0, (S.stats[k] || 10) - 10);
+const invAll = () => Object.fromEntries(Object.keys(STATS).map(k => [k, inv(k)]));
+const resetLeft = () => Math.max(0, Math.ceil((S.lastReset + RESET_DAYS * 864e5 - Date.now()) / 864e5));
 const nextRank = () => RANKS[RANKS.findIndex(r => r.id === S.rank) + 1] || null;
 
 function toast(msg) {
@@ -612,15 +634,23 @@ function fxRankUp(rank) {
    ЛОГИКА: ежедневный квест, опыт, уровни, ранги, наказание
    ===================================================================== */
 function roundStep(v, step) { return Math.max(step, Math.round(v / step) * step); }
-function taskTarget(t) {
+/* Норма задания при данном числе вложенных очков (n) */
+function normFor(t, n) {
+  if (isNamaz(t)) return NAMAZ_N;
+  return roundStep(t.base * (1 + PT_NORM * n), t.step || 1);
+}
+function taskTarget(t, iv) {
+  if (isNamaz(t)) return NAMAZ_N;
   if (S.settings.animeMode && t.anime) return t.anime;
-  const v = roundStep(t.base * S.diff, t.step || 1);
-  return t.anime ? Math.min(v, t.anime) : v;
+  return normFor(t, iv[t.stat] || 0);
 }
+const xpMul = (t, iv) => isNamaz(t) ? 1 : 1 + PT_XP * (iv[t.stat] || 0);
+/* Очки фиксируются на весь день: вложенные сегодня начинают действовать завтра */
 function makeDaily(day = dkey()) {
-  return { date: day, tasks: S.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: t.step || 1, target: taskTarget(t), count: 0 })), done: false, anime: S.settings.animeMode, doneAt: 0 };
+  const iv = (S.daily && S.daily.date === day && S.daily.inv) || invAll();
+  return { date: day, inv: iv, tasks: S.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: t.step || 1, target: taskTarget(t, iv), count: 0, paid: 0, xm: xpMul(t, iv), bonus: false })), done: false, anime: S.settings.animeMode, doneAt: 0 };
 }
-function ensureDaily() { if (!S.daily || S.daily.date !== dkey()) S.daily = makeDaily(); }
+function ensureDaily() { if (!S.daily || S.daily.date !== dkey()) S.daily = makeDaily(); else if (!S.daily.inv) S.daily.inv = invAll(); }
 const dailyProgress = () => { const ts = S.daily.tasks; return ts.length ? ts.reduce((a, t) => a + Math.min(1, t.count / t.target), 0) / ts.length : 0; };
 const TASK_XP = 15;
 const questBonus = () => 40 + S.level * 2;
@@ -630,12 +660,12 @@ function gainXP(n) {
   n = Math.round(n); if (n <= 0) return 0;
   S.xp += n; const k = dkey(); S.xpLog[k] = (S.xpLog[k] || 0) + n;
   let ups = 0;
-  while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += 5; ups++; }
+  while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += 1; ups++; }
   save(); refreshTop();
   if (ups) {
     fxLevelUp(S.level);
     setTimeout(() => {
-      sysWin({ title: '[LEVEL UP]', color: 'gold', sound: 'complete', text: `Уровень повышен: ${S.level}.\nПолучено очков характеристик: ${ups * 5}.` }).then(checkRank);
+      sysWin({ title: '[LEVEL UP]', color: 'gold', sound: 'complete', text: `Уровень повышен: ${S.level}.\nПолучено очков характеристик: ${ups}.` }).then(checkRank);
       render();
     }, 2900);
   }
@@ -643,6 +673,7 @@ function gainXP(n) {
 }
 /* Ранг растёт сам по уровню */
 function checkRank() {
+  if (!S.animeUnlocked && S.level >= 25) unlockAnime();
   const r = rankForLevel(S.level);
   if (RANKS.indexOf(r) <= RANKS.findIndex(x => x.id === S.rank)) return;
   S.rank = r.id; save();
@@ -656,12 +687,18 @@ function addTask(id, delta) {
   const t = S.daily.tasks.find(x => x.id === id); if (!t) return;
   const before = t.count;
   t.count = Math.max(0, +(t.count + delta).toFixed(2));
-  if (delta > 0) {
+  if (isNamaz(t)) t.count = Math.min(NAMAZ_N, Math.round(t.count)); // больше 5 нельзя
+  if (delta > 0 && t.count > before) {
     AU.click(); vibe(12);
     // опыт за задание начисляется один раз (минус/плюс не дают повторного опыта)
     const frac = Math.min(t.count, t.target) / t.target, pay = frac - (t.paid || 0);
-    if (pay > 0) { t.paid = frac; gainXP(pay * TASK_XP); }
-    if (before < t.target && t.count >= t.target) { AU.complete(); toast(`✔ ${t.name}: выполнено`); }
+    if (pay > 0) { t.paid = frac; gainXP(pay * TASK_XP * (t.xm || 1)); }
+    if (before < t.target && t.count >= t.target) {
+      if (isNamaz(t)) {
+        if (!t.bonus) { t.bonus = true; gainXP(NAMAZ_BONUS); }
+        sysWin({ title: '[SYSTEM]', sound: 'complete', text: `Намаз: выполнено ${NAMAZ_N}/${NAMAZ_N}.\nОпыт +${NAMAZ_BONUS}` });
+      } else { AU.complete(); toast(`✔ ${t.name}: выполнено`); }
+    }
   }
   save();
   if (!S.daily.done && S.daily.tasks.length && S.daily.tasks.every(x => x.count >= x.target)) completeDaily();
@@ -673,19 +710,38 @@ function completeDaily() {
   S.streak = (S.history[y]?.ok || S.history[y]?.rest) ? S.streak + 1 : 1;
   S.best = Math.max(S.best, S.streak);
   S.history[dkey()] = { ok: true, anime: d.anime };
-  S.points += 3;
   const bonus = questBonus();
   save();
   FX.burst('#5ff4ff', 80); FX.flash('rgba(79,195,255,.6)');
-  sysWin({ title: '[QUEST COMPLETE]', sound: 'complete', text: `Ежедневный квест выполнен.\nНаграды:\n• Опыт +${bonus}\n• +3 очка характеристик\n\nСерия: ${S.streak} дн.` });
+  sysWin({ title: '[QUEST COMPLETE]', sound: 'complete', text: `Ежедневный квест выполнен.\nНаграда: опыт +${bonus}.\n\nСерия: ${S.streak} дн.` });
   gainXP(bonus);
 }
 
 /* ---------- характеристики ---------- */
-function addStat(k) {
+const tasksOf = k => S.tasks.filter(t => t.stat === k && !isNamaz(t));
+async function addStat(k) {
   if (S.points <= 0 || !STATS[k]) return;
+  const n = inv(k), ts = tasksOf(k);
+  const lines = ts.map(t => {
+    const a = normFor(t, n), b = normFor(t, n + 1);
+    return `${t.name}: ${fmtN(a)} → ${fmtN(b)}${t.unit ? ' ' + t.unit : ''}${a === b ? ` (округление по шагу ${fmtN(t.step)})` : ''}`;
+  });
+  const ok = await sysWin({ title: '[SYSTEM]', text: `Вложить очко в ${STATS[k].acc}?\n\n${lines.join('\n') || 'Заданий этой характеристики нет.'}\nОпыт +${Math.round(PT_XP * 100)}%\n\nНовая норма — со следующего дня.`,
+    buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Да', v: 1 }] });
+  if (!ok || S.points <= 0) return;
   S.points--; S.stats[k]++;
   AU.click(); vibe(10); save(); render();
+}
+async function resetPoints() {
+  const total = Object.keys(STATS).reduce((a, k) => a + inv(k), 0);
+  if (resetLeft()) return toast(`Сброс будет доступен через ${resetLeft()} дн.`);
+  if (!total) return toast('Вложенных очков нет');
+  const ok = await sysWin({ title: '[SYSTEM]', text: `Вернуть все вложенные очки (${total})?\nИх можно будет раздать заново.\nСледующий сброс — через ${RESET_DAYS} дней.\n\nНормы изменятся со следующего дня.`,
+    buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Да', v: 1 }] });
+  if (!ok) return;
+  for (const k in STATS) S.stats[k] = 10;
+  S.points += total; S.lastReset = Date.now();
+  AU.whoosh(); save(); toast(`Возвращено очков: ${total}`); render();
 }
 
 /* ---------- смена дня и наказание ---------- */
@@ -698,14 +754,7 @@ function rollover() {
     if (S.history[d]?.ok || S.history[d]?.rest || d < start) continue;
     S.history[d] = { fail: true }; missed++;
   }
-  // сложность растёт сама: +5–10% в неделю
-  const wk = weekKey();
-  if (wk !== S.diffWeek) {
-    const weeks = Math.max(1, Math.round(daysBetween(S.diffWeek, wk) / 7));
-    for (let i = 0; i < Math.min(weeks, 4); i++) S.diff = Math.min(3.4, +(S.diff * (1 + rnd(5, 10) / 100)).toFixed(3));
-    S.diffWeek = wk;
-    if (!S.animeUnlocked && (S.diff >= 2 || S.level >= 25)) unlockAnime();
-  }
+  if (!S.animeUnlocked && S.level >= 25) unlockAnime();
   S.lastDay = today; S.daily = makeDaily(today);
   if (missed) {
     const lost = Math.floor(S.xp / 2);
@@ -791,7 +840,7 @@ const ACT = {
     S.settings.animeMode = !S.settings.animeMode;
     const old = S.daily, nd = makeDaily();
     nd.done = old.done;
-    nd.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; } });
+    nd.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; t.bonus = o.bonus; } });
     S.daily = nd; save(); AU.whoosh(); render();
   },
 };
@@ -815,8 +864,12 @@ SCREENS.status = () => {
   h += win('', `
     <div class="row"><div class="grow t-dim" style="letter-spacing:.14em;font-size:12px">ХАРАКТЕРИСТИКИ</div>
     <div class="t-gold" style="font-size:13px;letter-spacing:.1em">Свободные очки: <b class="mono">${S.points}</b></div></div>
-    ${Object.entries(STATS).map(([k, s]) => `<div class="statline"><div class="nm"><b>${s.n}</b><small>${s.d}</small></div>
-      <div class="val">${S.stats[k]}</div><button class="plus" data-act="stat:${k}" ${S.points ? '' : 'disabled'}>+</button></div>`).join('')}
+    ${Object.entries(STATS).map(([k, s]) => { const n = inv(k), ts = tasksOf(k);
+      return `<div class="statline"><div class="nm"><b>${s.n}</b>
+        <small class="eff ${n ? 't-blue' : ''}">Задания: +${Math.round(n * PT_NORM * 100)}% · Опыт: +${Math.round(n * PT_XP * 100)}%</small>
+        <small>${ts.length ? esc(ts.map(t => t.name).join(', ')) : 'нет заданий'}</small></div>
+      <div class="val">${S.stats[k]}</div><button class="plus" data-act="stat:${k}" ${S.points ? '' : 'disabled'}>+</button></div>`; }).join('')}
+    <p class="sub mt">Каждое очко: +${Math.round(PT_NORM * 100)}% к норме заданий характеристики и +${Math.round(PT_XP * 100)}% опыта за них. Новые нормы — со следующего дня. Очки: 1 за каждый новый уровень.</p>
   `);
   return h;
 };
@@ -829,12 +882,12 @@ SCREENS.quests = () => {
     ${d.anime ? '<p class="center t-gold" style="font-size:12px;letter-spacing:.2em">РЕЖИМ АНИМЕ</p>' : ''}
     <h3>ЦЕЛИ</h3>
     ${d.tasks.map(t => `<div class="qitem ${t.count >= t.target ? 'done' : ''}">
-      <div class="nm">${esc(t.name)}<small>${STATS[t.stat]?.n || ''}</small></div>
+      <div class="nm">${esc(t.name)}<small>${isNamaz(t) ? `${NAMAZ_N} в день` : (STATS[t.stat]?.n || '') + (t.xm > 1 ? ` · опыт +${Math.round((t.xm - 1) * 100)}%` : '')}</small></div>
       <button class="step" data-act="task:${t.id}:-${t.step}">−</button>
       <div class="cnt">[${fmtN(t.count)}/${fmtN(t.target)}${t.unit ? ' ' + esc(t.unit) : ''}]</div>
-      <button class="step" data-act="task:${t.id}:${t.step}">+</button></div>`).join('') || '<p class="list-empty">Нет заданий. Добавьте их в Настройках.</p>'}
+      <button class="step" data-act="task:${t.id}:${t.step}" ${isNamaz(t) && t.count >= NAMAZ_N ? 'disabled' : ''}>+</button></div>`).join('') || '<p class="list-empty">Нет заданий. Добавьте их в Настройках.</p>'}
     <div class="kv mt"><span>ПРОГРЕСС</span><b>${Math.round(dailyProgress() * 100)}%</b></div>${bar('xp', dailyProgress(), 1)}
-    <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание, за весь квест +${questBonus()} опыта и +3 очка.</p>
+    <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание (больше с очками характеристик), за весь квест +${questBonus()} опыта.${d.tasks.some(isNamaz) ? ` Намаз: ${TASK_XP} опыта за каждый, за все ${NAMAZ_N} ещё +${NAMAZ_BONUS}.` : ''}</p>
     ${d.done ? '<p class="center mt" style="color:#6bffb0;letter-spacing:.2em">✔ QUEST COMPLETE</p>'
       : '<p class="warn">ВНИМАНИЕ: невыполнение ежедневного квеста повлечёт за собой наказание.</p>'}
     ${S.animeUnlocked ? `<div class="toggle mt" data-act="anime"><span>Режим аниме (100/100/100/10 км)</span><span class="sw ${S.settings.animeMode ? 'on' : ''}"></span></div>` : ''}
@@ -911,14 +964,18 @@ SCREENS.settings = () => {
     <button class="btn gold full mt" data-act="ics">📅 Скачать напоминания (.ics)</button>
     <p class="sub mt">iPhone: открой файл → «Добавить все». Android: открой файл в Google Календаре. Или поставь будильники в «Часах».</p>`);
   h += win('[Задания ежедневного квеста]', `
-    <p class="sub">Сложность растёт сама на 5–10% в неделю. Сейчас: <b class="mono">×${S.diff.toFixed(2)}</b></p>
-    ${S.tasks.map((t, i) => `<div class="card"><div class="row"><input class="field grow" id="tn_${i}" value="${esc(t.name)}" maxlength="30"><button class="step" data-act="tDel:${i}">×</button></div>
+    <p class="sub">Здесь базовая норма. К ней добавляется +${Math.round(PT_NORM * 100)}% за каждое очко в характеристике задания (со следующего дня).</p>
+    ${S.tasks.map((t, i) => isNamaz(t) ? `<div class="card"><div class="row"><div class="grow"><b>${esc(t.name)}</b><div class="sub">Норма: ${NAMAZ_N} в день · не меняется</div></div><button class="step" data-act="tDel:${i}">×</button></div></div>` : `<div class="card"><div class="row"><input class="field grow" id="tn_${i}" value="${esc(t.name)}" maxlength="30"><button class="step" data-act="tDel:${i}">×</button></div>
       <div class="grid3 mt"><div><label class="lb">Норма</label><input class="field" id="tb_${i}" type="number" inputmode="decimal" value="${t.base}"></div>
       <div><label class="lb">Ед.</label><input class="field" id="tu_${i}" value="${esc(t.unit)}" maxlength="6"></div>
       <div><label class="lb">Шаг</label><input class="field" id="ts_${i}" type="number" inputmode="decimal" value="${t.step}"></div></div>
       <label class="lb">Характеристика</label><select class="field" id="tt_${i}">${Object.entries(STATS).map(([k, s]) => `<option value="${k}" ${t.stat === k ? 'selected' : ''}>${s.n}</option>`).join('')}</select></div>`).join('')}
     <div class="grid2"><button class="btn sm ghost" data-act="tNew">+ Задание</button><button class="btn sm" data-act="tSave">Сохранить</button></div>
-    <button class="btn sm ghost full mt" data-act="diffReset">Сбросить сложность до ×1</button>`);
+    ${S.tasks.some(isNamaz) ? '' : '<button class="btn sm ghost full mt" data-act="tNamaz">+ Намаз</button>'}`);
+  const left = resetLeft(), total = Object.keys(STATS).reduce((a, k) => a + inv(k), 0);
+  h += win('[Очки характеристик]', `<p class="sub">Вложено: <b class="mono">${total}</b> · свободно: <b class="mono">${S.points}</b></p>
+    <button class="btn sm full mt ${left || !total ? 'ghost' : 'gold'}" data-act="resetPts" ${left || !total ? 'disabled' : ''}>Сбросить очки</button>
+    <p class="sub mt">${left ? `Следующий сброс — через ${left} дн.` : `Все вложенные очки вернутся, их можно раздать заново. Сброс — раз в ${RESET_DAYS} дней.`}</p>`);
   h += win('[Данные]', `<p class="sub">Все данные хранятся только на этом телефоне. Сохраняйте копию в файл.</p>
     <div class="grid2 mt"><button class="btn sm" data-act="exp">⬇ Экспорт</button><button class="btn sm" data-act="imp">⬆ Импорт</button></div>
     <input type="file" id="impF" accept=".json,application/json" class="hidden">
@@ -941,7 +998,8 @@ Object.assign(ACT, {
   tNew: () => { saveTasksFromForm(); S.tasks.push({ id: uid(), name: 'Новое задание', base: 10, anime: 0, unit: 'раз', stat: 'str', step: 1, kind: 'reps' }); save(); rebuildDaily(); render(); },
   tDel: i => { saveTasksFromForm(); S.tasks.splice(+i, 1); save(); rebuildDaily(); render(); },
   tSave: () => { saveTasksFromForm(); toast('Задания сохранены'); render(); },
-  diffReset: () => { S.diff = 1; save(); rebuildDaily(); toast('Сложность ×1'); render(); },
+  resetPts: () => resetPoints(),
+  tNamaz: () => { saveTasksFromForm(); S.tasks.push(namazTask()); save(); rebuildDaily(); render(); },
   exp: () => dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `SYSTEM-backup-${dkey()}.json`),
   imp: () => {
     const f = $('#impF');
@@ -967,7 +1025,7 @@ function saveTasksFromForm() {
 }
 function rebuildDaily() {
   const old = S.daily; S.daily = makeDaily();
-  if (old && old.date === S.daily.date) { S.daily.done = old.done; S.daily.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; } }); }
+  if (old && old.date === S.daily.date) { S.daily.done = old.done; S.daily.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = Math.min(o.count, isNamaz(t) ? NAMAZ_N : o.count); t.paid = o.paid; t.bonus = o.bonus; } }); }
   save();
 }
 function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }

@@ -142,7 +142,10 @@ label.lb{display:block;font-size:11px;letter-spacing:.12em;color:var(--dim);marg
 .statline{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(79,195,255,.15)}
 .statline .nm{flex:1}
 .statline .nm b{display:block;font-size:14px;letter-spacing:.12em}
-.statline .nm small{font-size:11px;color:var(--muted)}
+.statline .nm small{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.statline .nm small.eff{color:var(--dim)}
+.statline .nm small.eff.t-blue{color:var(--blue)}
+.step:disabled{opacity:.3}
 .statline .val{font-family:var(--mono);font-size:20px;min-width:44px;text-align:right;text-shadow:0 0 8px var(--blueGlow)}
 .plus{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);background:rgba(255,207,74,.08);font-size:22px;border-radius:2px;box-shadow:0 0 10px var(--goldGlow)}
 .plus[disabled]{opacity:.15;box-shadow:none}

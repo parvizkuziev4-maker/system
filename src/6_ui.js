@@ -33,7 +33,7 @@ const ACT = {
     S.settings.animeMode = !S.settings.animeMode;
     const old = S.daily, nd = makeDaily();
     nd.done = old.done;
-    nd.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; } });
+    nd.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; t.bonus = o.bonus; } });
     S.daily = nd; save(); AU.whoosh(); render();
   },
 };
@@ -57,8 +57,12 @@ SCREENS.status = () => {
   h += win('', `
     <div class="row"><div class="grow t-dim" style="letter-spacing:.14em;font-size:12px">ХАРАКТЕРИСТИКИ</div>
     <div class="t-gold" style="font-size:13px;letter-spacing:.1em">Свободные очки: <b class="mono">${S.points}</b></div></div>
-    ${Object.entries(STATS).map(([k, s]) => `<div class="statline"><div class="nm"><b>${s.n}</b><small>${s.d}</small></div>
-      <div class="val">${S.stats[k]}</div><button class="plus" data-act="stat:${k}" ${S.points ? '' : 'disabled'}>+</button></div>`).join('')}
+    ${Object.entries(STATS).map(([k, s]) => { const n = inv(k), ts = tasksOf(k);
+      return `<div class="statline"><div class="nm"><b>${s.n}</b>
+        <small class="eff ${n ? 't-blue' : ''}">Задания: +${Math.round(n * PT_NORM * 100)}% · Опыт: +${Math.round(n * PT_XP * 100)}%</small>
+        <small>${ts.length ? esc(ts.map(t => t.name).join(', ')) : 'нет заданий'}</small></div>
+      <div class="val">${S.stats[k]}</div><button class="plus" data-act="stat:${k}" ${S.points ? '' : 'disabled'}>+</button></div>`; }).join('')}
+    <p class="sub mt">Каждое очко: +${Math.round(PT_NORM * 100)}% к норме заданий характеристики и +${Math.round(PT_XP * 100)}% опыта за них. Новые нормы — со следующего дня. Очки: 1 за каждый новый уровень.</p>
   `);
   return h;
 };
@@ -71,12 +75,12 @@ SCREENS.quests = () => {
     ${d.anime ? '<p class="center t-gold" style="font-size:12px;letter-spacing:.2em">РЕЖИМ АНИМЕ</p>' : ''}
     <h3>ЦЕЛИ</h3>
     ${d.tasks.map(t => `<div class="qitem ${t.count >= t.target ? 'done' : ''}">
-      <div class="nm">${esc(t.name)}<small>${STATS[t.stat]?.n || ''}</small></div>
+      <div class="nm">${esc(t.name)}<small>${isNamaz(t) ? `${NAMAZ_N} в день` : (STATS[t.stat]?.n || '') + (t.xm > 1 ? ` · опыт +${Math.round((t.xm - 1) * 100)}%` : '')}</small></div>
       <button class="step" data-act="task:${t.id}:-${t.step}">−</button>
       <div class="cnt">[${fmtN(t.count)}/${fmtN(t.target)}${t.unit ? ' ' + esc(t.unit) : ''}]</div>
-      <button class="step" data-act="task:${t.id}:${t.step}">+</button></div>`).join('') || '<p class="list-empty">Нет заданий. Добавьте их в Настройках.</p>'}
+      <button class="step" data-act="task:${t.id}:${t.step}" ${isNamaz(t) && t.count >= NAMAZ_N ? 'disabled' : ''}>+</button></div>`).join('') || '<p class="list-empty">Нет заданий. Добавьте их в Настройках.</p>'}
     <div class="kv mt"><span>ПРОГРЕСС</span><b>${Math.round(dailyProgress() * 100)}%</b></div>${bar('xp', dailyProgress(), 1)}
-    <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание, за весь квест +${questBonus()} опыта и +3 очка.</p>
+    <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание (больше с очками характеристик), за весь квест +${questBonus()} опыта.${d.tasks.some(isNamaz) ? ` Намаз: ${TASK_XP} опыта за каждый, за все ${NAMAZ_N} ещё +${NAMAZ_BONUS}.` : ''}</p>
     ${d.done ? '<p class="center mt" style="color:#6bffb0;letter-spacing:.2em">✔ QUEST COMPLETE</p>'
       : '<p class="warn">ВНИМАНИЕ: невыполнение ежедневного квеста повлечёт за собой наказание.</p>'}
     ${S.animeUnlocked ? `<div class="toggle mt" data-act="anime"><span>Режим аниме (100/100/100/10 км)</span><span class="sw ${S.settings.animeMode ? 'on' : ''}"></span></div>` : ''}
@@ -153,14 +157,18 @@ SCREENS.settings = () => {
     <button class="btn gold full mt" data-act="ics">📅 Скачать напоминания (.ics)</button>
     <p class="sub mt">iPhone: открой файл → «Добавить все». Android: открой файл в Google Календаре. Или поставь будильники в «Часах».</p>`);
   h += win('[Задания ежедневного квеста]', `
-    <p class="sub">Сложность растёт сама на 5–10% в неделю. Сейчас: <b class="mono">×${S.diff.toFixed(2)}</b></p>
-    ${S.tasks.map((t, i) => `<div class="card"><div class="row"><input class="field grow" id="tn_${i}" value="${esc(t.name)}" maxlength="30"><button class="step" data-act="tDel:${i}">×</button></div>
+    <p class="sub">Здесь базовая норма. К ней добавляется +${Math.round(PT_NORM * 100)}% за каждое очко в характеристике задания (со следующего дня).</p>
+    ${S.tasks.map((t, i) => isNamaz(t) ? `<div class="card"><div class="row"><div class="grow"><b>${esc(t.name)}</b><div class="sub">Норма: ${NAMAZ_N} в день · не меняется</div></div><button class="step" data-act="tDel:${i}">×</button></div></div>` : `<div class="card"><div class="row"><input class="field grow" id="tn_${i}" value="${esc(t.name)}" maxlength="30"><button class="step" data-act="tDel:${i}">×</button></div>
       <div class="grid3 mt"><div><label class="lb">Норма</label><input class="field" id="tb_${i}" type="number" inputmode="decimal" value="${t.base}"></div>
       <div><label class="lb">Ед.</label><input class="field" id="tu_${i}" value="${esc(t.unit)}" maxlength="6"></div>
       <div><label class="lb">Шаг</label><input class="field" id="ts_${i}" type="number" inputmode="decimal" value="${t.step}"></div></div>
       <label class="lb">Характеристика</label><select class="field" id="tt_${i}">${Object.entries(STATS).map(([k, s]) => `<option value="${k}" ${t.stat === k ? 'selected' : ''}>${s.n}</option>`).join('')}</select></div>`).join('')}
     <div class="grid2"><button class="btn sm ghost" data-act="tNew">+ Задание</button><button class="btn sm" data-act="tSave">Сохранить</button></div>
-    <button class="btn sm ghost full mt" data-act="diffReset">Сбросить сложность до ×1</button>`);
+    ${S.tasks.some(isNamaz) ? '' : '<button class="btn sm ghost full mt" data-act="tNamaz">+ Намаз</button>'}`);
+  const left = resetLeft(), total = Object.keys(STATS).reduce((a, k) => a + inv(k), 0);
+  h += win('[Очки характеристик]', `<p class="sub">Вложено: <b class="mono">${total}</b> · свободно: <b class="mono">${S.points}</b></p>
+    <button class="btn sm full mt ${left || !total ? 'ghost' : 'gold'}" data-act="resetPts" ${left || !total ? 'disabled' : ''}>Сбросить очки</button>
+    <p class="sub mt">${left ? `Следующий сброс — через ${left} дн.` : `Все вложенные очки вернутся, их можно раздать заново. Сброс — раз в ${RESET_DAYS} дней.`}</p>`);
   h += win('[Данные]', `<p class="sub">Все данные хранятся только на этом телефоне. Сохраняйте копию в файл.</p>
     <div class="grid2 mt"><button class="btn sm" data-act="exp">⬇ Экспорт</button><button class="btn sm" data-act="imp">⬆ Импорт</button></div>
     <input type="file" id="impF" accept=".json,application/json" class="hidden">
@@ -183,7 +191,8 @@ Object.assign(ACT, {
   tNew: () => { saveTasksFromForm(); S.tasks.push({ id: uid(), name: 'Новое задание', base: 10, anime: 0, unit: 'раз', stat: 'str', step: 1, kind: 'reps' }); save(); rebuildDaily(); render(); },
   tDel: i => { saveTasksFromForm(); S.tasks.splice(+i, 1); save(); rebuildDaily(); render(); },
   tSave: () => { saveTasksFromForm(); toast('Задания сохранены'); render(); },
-  diffReset: () => { S.diff = 1; save(); rebuildDaily(); toast('Сложность ×1'); render(); },
+  resetPts: () => resetPoints(),
+  tNamaz: () => { saveTasksFromForm(); S.tasks.push(namazTask()); save(); rebuildDaily(); render(); },
   exp: () => dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `SYSTEM-backup-${dkey()}.json`),
   imp: () => {
     const f = $('#impF');
@@ -209,7 +218,7 @@ function saveTasksFromForm() {
 }
 function rebuildDaily() {
   const old = S.daily; S.daily = makeDaily();
-  if (old && old.date === S.daily.date) { S.daily.done = old.done; S.daily.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = o.count; t.paid = o.paid; } }); }
+  if (old && old.date === S.daily.date) { S.daily.done = old.done; S.daily.tasks.forEach(t => { const o = old.tasks.find(x => x.id === t.id); if (o) { t.count = Math.min(o.count, isNamaz(t) ? NAMAZ_N : o.count); t.paid = o.paid; t.bonus = o.bonus; } }); }
   save();
 }
 function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }

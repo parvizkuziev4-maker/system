@@ -3,15 +3,23 @@
    ЛОГИКА: ежедневный квест, опыт, уровни, ранги, наказание
    ===================================================================== */
 function roundStep(v, step) { return Math.max(step, Math.round(v / step) * step); }
-function taskTarget(t) {
+/* Норма задания при данном числе вложенных очков (n) */
+function normFor(t, n) {
+  if (isNamaz(t)) return NAMAZ_N;
+  return roundStep(t.base * (1 + PT_NORM * n), t.step || 1);
+}
+function taskTarget(t, iv) {
+  if (isNamaz(t)) return NAMAZ_N;
   if (S.settings.animeMode && t.anime) return t.anime;
-  const v = roundStep(t.base * S.diff, t.step || 1);
-  return t.anime ? Math.min(v, t.anime) : v;
+  return normFor(t, iv[t.stat] || 0);
 }
+const xpMul = (t, iv) => isNamaz(t) ? 1 : 1 + PT_XP * (iv[t.stat] || 0);
+/* Очки фиксируются на весь день: вложенные сегодня начинают действовать завтра */
 function makeDaily(day = dkey()) {
-  return { date: day, tasks: S.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: t.step || 1, target: taskTarget(t), count: 0 })), done: false, anime: S.settings.animeMode, doneAt: 0 };
+  const iv = (S.daily && S.daily.date === day && S.daily.inv) || invAll();
+  return { date: day, inv: iv, tasks: S.tasks.map(t => ({ id: t.id, name: t.name, unit: t.unit, stat: t.stat, kind: t.kind, step: t.step || 1, target: taskTarget(t, iv), count: 0, paid: 0, xm: xpMul(t, iv), bonus: false })), done: false, anime: S.settings.animeMode, doneAt: 0 };
 }
-function ensureDaily() { if (!S.daily || S.daily.date !== dkey()) S.daily = makeDaily(); }
+function ensureDaily() { if (!S.daily || S.daily.date !== dkey()) S.daily = makeDaily(); else if (!S.daily.inv) S.daily.inv = invAll(); }
 const dailyProgress = () => { const ts = S.daily.tasks; return ts.length ? ts.reduce((a, t) => a + Math.min(1, t.count / t.target), 0) / ts.length : 0; };
 const TASK_XP = 15;
 const questBonus = () => 40 + S.level * 2;
@@ -21,12 +29,12 @@ function gainXP(n) {
   n = Math.round(n); if (n <= 0) return 0;
   S.xp += n; const k = dkey(); S.xpLog[k] = (S.xpLog[k] || 0) + n;
   let ups = 0;
-  while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += 5; ups++; }
+  while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += 1; ups++; }
   save(); refreshTop();
   if (ups) {
     fxLevelUp(S.level);
     setTimeout(() => {
-      sysWin({ title: '[LEVEL UP]', color: 'gold', sound: 'complete', text: `Уровень повышен: ${S.level}.\nПолучено очков характеристик: ${ups * 5}.` }).then(checkRank);
+      sysWin({ title: '[LEVEL UP]', color: 'gold', sound: 'complete', text: `Уровень повышен: ${S.level}.\nПолучено очков характеристик: ${ups}.` }).then(checkRank);
       render();
     }, 2900);
   }
@@ -34,6 +42,7 @@ function gainXP(n) {
 }
 /* Ранг растёт сам по уровню */
 function checkRank() {
+  if (!S.animeUnlocked && S.level >= 25) unlockAnime();
   const r = rankForLevel(S.level);
   if (RANKS.indexOf(r) <= RANKS.findIndex(x => x.id === S.rank)) return;
   S.rank = r.id; save();
@@ -47,12 +56,18 @@ function addTask(id, delta) {
   const t = S.daily.tasks.find(x => x.id === id); if (!t) return;
   const before = t.count;
   t.count = Math.max(0, +(t.count + delta).toFixed(2));
-  if (delta > 0) {
+  if (isNamaz(t)) t.count = Math.min(NAMAZ_N, Math.round(t.count)); // больше 5 нельзя
+  if (delta > 0 && t.count > before) {
     AU.click(); vibe(12);
     // опыт за задание начисляется один раз (минус/плюс не дают повторного опыта)
     const frac = Math.min(t.count, t.target) / t.target, pay = frac - (t.paid || 0);
-    if (pay > 0) { t.paid = frac; gainXP(pay * TASK_XP); }
-    if (before < t.target && t.count >= t.target) { AU.complete(); toast(`✔ ${t.name}: выполнено`); }
+    if (pay > 0) { t.paid = frac; gainXP(pay * TASK_XP * (t.xm || 1)); }
+    if (before < t.target && t.count >= t.target) {
+      if (isNamaz(t)) {
+        if (!t.bonus) { t.bonus = true; gainXP(NAMAZ_BONUS); }
+        sysWin({ title: '[SYSTEM]', sound: 'complete', text: `Намаз: выполнено ${NAMAZ_N}/${NAMAZ_N}.\nОпыт +${NAMAZ_BONUS}` });
+      } else { AU.complete(); toast(`✔ ${t.name}: выполнено`); }
+    }
   }
   save();
   if (!S.daily.done && S.daily.tasks.length && S.daily.tasks.every(x => x.count >= x.target)) completeDaily();
@@ -64,19 +79,38 @@ function completeDaily() {
   S.streak = (S.history[y]?.ok || S.history[y]?.rest) ? S.streak + 1 : 1;
   S.best = Math.max(S.best, S.streak);
   S.history[dkey()] = { ok: true, anime: d.anime };
-  S.points += 3;
   const bonus = questBonus();
   save();
   FX.burst('#5ff4ff', 80); FX.flash('rgba(79,195,255,.6)');
-  sysWin({ title: '[QUEST COMPLETE]', sound: 'complete', text: `Ежедневный квест выполнен.\nНаграды:\n• Опыт +${bonus}\n• +3 очка характеристик\n\nСерия: ${S.streak} дн.` });
+  sysWin({ title: '[QUEST COMPLETE]', sound: 'complete', text: `Ежедневный квест выполнен.\nНаграда: опыт +${bonus}.\n\nСерия: ${S.streak} дн.` });
   gainXP(bonus);
 }
 
 /* ---------- характеристики ---------- */
-function addStat(k) {
+const tasksOf = k => S.tasks.filter(t => t.stat === k && !isNamaz(t));
+async function addStat(k) {
   if (S.points <= 0 || !STATS[k]) return;
+  const n = inv(k), ts = tasksOf(k);
+  const lines = ts.map(t => {
+    const a = normFor(t, n), b = normFor(t, n + 1);
+    return `${t.name}: ${fmtN(a)} → ${fmtN(b)}${t.unit ? ' ' + t.unit : ''}${a === b ? ` (округление по шагу ${fmtN(t.step)})` : ''}`;
+  });
+  const ok = await sysWin({ title: '[SYSTEM]', text: `Вложить очко в ${STATS[k].acc}?\n\n${lines.join('\n') || 'Заданий этой характеристики нет.'}\nОпыт +${Math.round(PT_XP * 100)}%\n\nНовая норма — со следующего дня.`,
+    buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Да', v: 1 }] });
+  if (!ok || S.points <= 0) return;
   S.points--; S.stats[k]++;
   AU.click(); vibe(10); save(); render();
+}
+async function resetPoints() {
+  const total = Object.keys(STATS).reduce((a, k) => a + inv(k), 0);
+  if (resetLeft()) return toast(`Сброс будет доступен через ${resetLeft()} дн.`);
+  if (!total) return toast('Вложенных очков нет');
+  const ok = await sysWin({ title: '[SYSTEM]', text: `Вернуть все вложенные очки (${total})?\nИх можно будет раздать заново.\nСледующий сброс — через ${RESET_DAYS} дней.\n\nНормы изменятся со следующего дня.`,
+    buttons: [{ t: 'Нет', cls: 'ghost', v: 0 }, { t: 'Да', v: 1 }] });
+  if (!ok) return;
+  for (const k in STATS) S.stats[k] = 10;
+  S.points += total; S.lastReset = Date.now();
+  AU.whoosh(); save(); toast(`Возвращено очков: ${total}`); render();
 }
 
 /* ---------- смена дня и наказание ---------- */
@@ -89,14 +123,7 @@ function rollover() {
     if (S.history[d]?.ok || S.history[d]?.rest || d < start) continue;
     S.history[d] = { fail: true }; missed++;
   }
-  // сложность растёт сама: +5–10% в неделю
-  const wk = weekKey();
-  if (wk !== S.diffWeek) {
-    const weeks = Math.max(1, Math.round(daysBetween(S.diffWeek, wk) / 7));
-    for (let i = 0; i < Math.min(weeks, 4); i++) S.diff = Math.min(3.4, +(S.diff * (1 + rnd(5, 10) / 100)).toFixed(3));
-    S.diffWeek = wk;
-    if (!S.animeUnlocked && (S.diff >= 2 || S.level >= 25)) unlockAnime();
-  }
+  if (!S.animeUnlocked && S.level >= 25) unlockAnime();
   S.lastDay = today; S.daily = makeDaily(today);
   if (missed) {
     const lost = Math.floor(S.xp / 2);
