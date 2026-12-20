@@ -20,7 +20,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* ---------------- константы ---------------- */
 const STATS = {
   str: { n: 'СИЛА', acc: 'СИЛУ', d: 'зал, отжимания, силовые' },
-  vit: { n: 'ЖИВУЧЕСТЬ', acc: 'ЖИВУЧЕСТЬ', d: 'бег, кардио, сон, вода' },
+  vit: { n: 'ЖИВУЧЕСТЬ', acc: 'ЖИВУЧЕСТЬ', d: 'кардио, сон, вода' },
   agi: { n: 'ЛОВКОСТЬ', acc: 'ЛОВКОСТЬ', d: 'растяжка, скакалка, скорость' },
   int: { n: 'ИНТЕЛЛЕКТ', acc: 'ИНТЕЛЛЕКТ', d: 'учёба, книги, английский' },
   sen: { n: 'ЧУВСТВА', acc: 'ЧУВСТВА', d: 'фокус, медитация, без телефона' },
@@ -38,7 +38,6 @@ const DEFAULT_TASKS = [
   { id: 't1', name: 'Отжимания', base: 30, anime: 100, unit: 'раз', stat: 'str', step: 5, kind: 'reps' },
   { id: 't2', name: 'Приседания', base: 30, anime: 100, unit: 'раз', stat: 'str', step: 5, kind: 'reps' },
   { id: 't3', name: 'Скручивания', base: 30, anime: 100, unit: 'раз', stat: 'agi', step: 5, kind: 'reps' },
-  { id: 't4', name: 'Бег', base: 2, anime: 10, unit: 'км', stat: 'vit', step: 0.5, kind: 'run' },
   { id: 't5', name: 'Чтение книги', base: 20, anime: 50, unit: 'стр', stat: 'int', step: 5, kind: 'pages' },
   { id: 't6', name: 'Учёба', base: 60, anime: 120, unit: 'мин', stat: 'int', step: 10, kind: 'study' },
   { id: 'namaz', name: 'Намаз', base: 5, anime: 0, unit: '', stat: '', step: 1, kind: 'namaz' },
@@ -61,7 +60,7 @@ function freshState() {
     settings: { sfx: true, music: false, musicMode: 'auto', vibe: true, animeMode: false,
       times: { morning: '06:00', warn1: '21:00', warn2: '23:00' } },
     tasks: DEFAULT_TASKS.map(t => ({ ...t })),
-    animeUnlocked: false, lastReset: 0, namazAdded: true,
+    animeUnlocked: false, lastReset: 0, namazAdded: true, runRemoved: true,
     daily: null, lastDay: dkey(),
     history: {}, streak: 0, best: 0,
     xpLog: {}, notified: {},
@@ -114,6 +113,13 @@ function migrate(o) {
     if (s.daily && !s.daily.done && !s.daily.tasks.some(isNamaz)) s.daily.tasks.push({ id: 'namaz', name: 'Намаз', unit: '', stat: '', kind: 'namaz', step: 1, target: NAMAZ_N, count: 0, paid: 0, xm: 1, bonus: false });
     s.namazAdded = true;
   }
+  // Бег убран из квеста (один раз; если потом добавить своё задание «Бег» — оно останется)
+  if (!o.runRemoved) {
+    const isRun = t => t?.kind === 'run' || (t?.id === 't4' && t?.unit === 'км');
+    s.tasks = s.tasks.filter(t => !isRun(t));
+    if (s.daily && !s.daily.done) s.daily.tasks = s.daily.tasks.filter(t => !isRun(t));
+  }
+  s.runRemoved = true;
   return s;
 }
 let S;

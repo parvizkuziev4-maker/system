@@ -49,6 +49,8 @@ function startApp(first) {
   started = true;
   $('#app').classList.remove('hidden');
   rollover(); ensureDaily(); save();
+  // если после удаления задания (например, бега) всё остальное уже сделано — засчитать квест
+  if (!S.daily.done && S.daily.tasks.length && S.daily.tasks.every(x => x.count >= x.target)) setTimeout(completeDaily, 700);
   render(true);
   if (first) setTimeout(() => sysWin({ title: '[Ежедневный квест прибыл]', text: 'Подготовка к тому, чтобы стать сильным.\nПерейдите в раздел «Квест».', buttons: [{ t: 'К квесту', fn: () => go('quests') }] }), 600);
   else checkSchedule();

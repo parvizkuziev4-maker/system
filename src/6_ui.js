@@ -83,7 +83,7 @@ SCREENS.quests = () => {
     <p class="sub mt">Награда: ${TASK_XP} опыта за каждое задание (больше с очками характеристик), за весь квест +${questBonus()} опыта.${d.tasks.some(isNamaz) ? ` Намаз: ${TASK_XP} опыта за каждый, за все ${NAMAZ_N} ещё +${NAMAZ_BONUS}.` : ''}</p>
     ${d.done ? '<p class="center mt" style="color:#6bffb0;letter-spacing:.2em">✔ QUEST COMPLETE</p>'
       : '<p class="warn">ВНИМАНИЕ: невыполнение ежедневного квеста повлечёт за собой наказание.</p>'}
-    ${S.animeUnlocked ? `<div class="toggle mt" data-act="anime"><span>Режим аниме (100/100/100/10 км)</span><span class="sw ${S.settings.animeMode ? 'on' : ''}"></span></div>` : ''}
+    ${S.animeUnlocked ? `<div class="toggle mt" data-act="anime"><span>Режим аниме (100/100/100)</span><span class="sw ${S.settings.animeMode ? 'on' : ''}"></span></div>` : ''}
   `);
 };
 

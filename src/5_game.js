@@ -143,7 +143,7 @@ function rollover() {
 }
 function unlockAnime() {
   S.animeUnlocked = true; save();
-  sysWin({ title: '[SYSTEM]', color: 'gold', text: 'Открыт «Режим аниме».\n100 отжиманий, 100 приседаний, 100 скручиваний, 10 км бега.\nВключается на экране «Квест».' });
+  sysWin({ title: '[SYSTEM]', color: 'gold', text: 'Открыт «Режим аниме».\n100 отжиманий, 100 приседаний, 100 скручиваний.\nВключается на экране «Квест».' });
 }
 function showPenalty(lost) {
   if (document.getElementById('penalty')) return;
